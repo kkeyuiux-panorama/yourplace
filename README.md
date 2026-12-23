@@ -12,6 +12,12 @@ npm run dev
 
 `npm test` runs the directory, privacy and form tests. `npm run typecheck`, `npm run lint` and `npm run build` check the rest. `npm run build` stops if `SHOW_DRAFTS` is on, because preview notes would be public. For a build with drafts, use `npm run build:preview`.
 
+## Deploy
+
+Every push to `main` updates the live site on Vercel (project `yourplacemusicschool`). Other branches get a private preview.
+
+Keys are set in Vercel, never in this repo. `.env.example` lists them all. Without the Resend keys, forms ask people to call. Without the Clerk keys, student accounts are off.
+
 ## Where things are
 
 | Path | What it does |
