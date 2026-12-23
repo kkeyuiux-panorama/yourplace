@@ -1,0 +1,12 @@
+node_modules
+.next
+.env.local
+.env
+*.tsbuildinfo
+next-env.d.ts
+content/sanity-seed.ndjson
+.DS_Store
+
+# Kept on this computer: internal launch notes and review screenshots
+docs/site-feedback.md
+docs/review

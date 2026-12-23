@@ -1,0 +1,1119 @@
+[
+  {
+    "name": "Sean Kiley PhD",
+    "slug": "sean-kiley-phd",
+    "legacyId": 80,
+    "legacyPath": "/seankileyphd",
+    "order": 1,
+    "featured": true,
+    "specialty": "Advanced Guitar and Audio Production / Composition",
+    "shortBio": "Sean's students learn to make music their own, building solid fundamentals while exploring improvising, composing and expressive playing. With a PhD in Music Composition and Psychology and experience teaching at the University of Victoria, he teaches guitar, piano, voice and percussion to all ages and levels.",
+    "bio": [
+      "Sean's students don't just learn to play music, they learn to make it their own. Beginners build the fundamentals and the confidence to express themselves, while experienced players stretch into improvising, composing and more expressive playing. Students bring their own ideas to lessons and leave with the tools to bring them to life, whether that means writing a first song, recording it or performing it for others.",
+      "Whether guitar, piano, voice or percussion, every lesson is shaped around the student's interests, goals and pace. Sean's PhD in Music Composition and Psychology gives him a rare understanding of how people learn and connect with sound, so when something isn't clicking, he can find another way in. He has taught at the University of Victoria and privately with students of all ages and levels, and he's an active composer, performer and recording engineer here in Victoria. His students come away with more than an instrument: they build a relationship with music that lasts."
+    ],
+    "instruments": [
+      "guitar",
+      "piano",
+      "voice",
+      "bass",
+      "drums",
+      "music-production",
+      "songwriting",
+      "improvisation",
+      "music-theory"
+    ],
+    "styles": [
+      "Classical",
+      "Rock",
+      "Folk",
+      "Country",
+      "Pop",
+      "Jazz",
+      "Ambient"
+    ],
+    "areas": [
+      "esquimalt-vic-west",
+      "gorge-tillicum",
+      "james-bay-downtown",
+      "oak-bay-fairfield"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "All ages and levels",
+    "languages": [],
+    "credentials": [
+      "PhD in Music Composition and Psychology",
+      "Has taught at the University of Victoria",
+      "Composer, performer and recording engineer"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/9217.jpg",
+      "width": 600,
+      "height": 558,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Jillian Hubler-McManus",
+    "slug": "jillian-hubler-mcmanus",
+    "legacyId": 78,
+    "legacyPath": "/teacher/78/view",
+    "order": 2,
+    "featured": true,
+    "specialty": "Healthy Vocal Technique",
+    "shortBio": "Jillian gives her students the space to take risks and express themselves through music, backed by solid, healthy technique. A recent graduate of the Canadian College of Performing Arts, she teaches voice and beginner piano and is now welcoming new students.",
+    "bio": [
+      "Jillian gives her students the space to take risks, try new things and express themselves through music. Trust comes first in her lessons, so students feel comfortable making mistakes, exploring new songs and finding a sound that's their own. She balances that creative freedom with solid foundations, breaking technique into clear, manageable steps so every student knows how to keep growing.",
+      "Jillian teaches voice and beginner piano. She has trained with vocal coaches since she was nine, studied piano for nine years and recently graduated from the Canadian College of Performing Arts. Singers learn healthy technique that will protect their voices for years to come, while new pianists get a patient, encouraging start at the keys. Her goal is to instil a genuine love of music in every student, and she's now welcoming new students at YourPlace."
+    ],
+    "instruments": [
+      "voice",
+      "piano"
+    ],
+    "styles": [
+      "Musical Theatre",
+      "Broadway",
+      "Disney",
+      "Pop",
+      "Contemporary Vocal",
+      "Beginner Classical Piano"
+    ],
+    "areas": [
+      "gordon-head",
+      "oak-bay-fairfield"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Singers, and beginners on piano",
+    "languages": [],
+    "credentials": [
+      "Canadian College of Performing Arts graduate",
+      "Nine years of piano study"
+    ],
+    "status": "accepting",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/9207.jpg",
+      "width": 600,
+      "height": 558,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Aiden McMillen",
+    "slug": "aiden-mcmillen",
+    "legacyId": 76,
+    "legacyPath": "/teacher/76/view",
+    "order": 3,
+    "featured": true,
+    "specialty": "Advanced guitar and Multi-instrumental Foundations",
+    "shortBio": "Aiden is a versatile piano and guitar teacher who completed RCM Level 8 in both instruments, founded one of Airdrie's largest studios at 21, and teaches every style with an open mind and a love for all music.",
+    "bio": [
+      "Aiden's students learn the foundations of music through an array of instruments and often go on to start their own bands and record albums. Whether guitar, piano, or voice; Aiden has guided players through their own uniquely crafted paths. He offers the guidance in writing, composing, and mastering the technical skills to level up. He's also coached established artists on chord theory and worked in the studio helping larger acts prepare live renditions for tour.",
+      "Whatever style you want to explore, Aiden can meet you there, his taste runs from folk like Big Thief, Noah Kahan, and Bob Dylan to metal like Metallica, Obituary, and Slayer. He listens to every genre without prejudice and teaches all styles with genuine competence as musician who completed RCM Level 8 in both piano and classical guitar, and who has been teaching since the age of 14. By 21 he'd founded one of the largest studios in Airdrie. Fresh to the Island, he brings years of experience to every lesson.",
+      "Outside the studio, Aiden loves to hike, road trip, and travel. He's all about food, new cultures, and the outdoors as he begins this next chapter studying psychology at UVic."
+    ],
+    "instruments": [
+      "guitar",
+      "piano",
+      "ukulele",
+      "voice",
+      "bass",
+      "songwriting",
+      "improvisation",
+      "music-theory"
+    ],
+    "styles": [
+      "Classical",
+      "Rock",
+      "Pop",
+      "Folk",
+      "Metal",
+      "Funk",
+      "Jazz"
+    ],
+    "areas": [
+      "esquimalt-vic-west",
+      "langford",
+      "royal-oak-cordova-bay",
+      "view-royal"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "RCM Level 8 in piano and classical guitar",
+      "Founded a teaching studio in Airdrie"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/8889.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Ian Sirias",
+    "slug": "ian-sirias",
+    "legacyId": 12,
+    "legacyPath": "/teacher/12/view",
+    "order": 4,
+    "featured": true,
+    "specialty": "Classical Piano and Rock Guitar",
+    "shortBio": "Ian's enthusiasm and easygoing nature make lessons a joy, with each one built around his students' interests and strengths. With a UVic degree, a Conservatory diploma and over a decade of teaching experience, he teaches piano in every style from rock to jazz, plus beginner and intermediate guitar.",
+    "bio": [
+      "Ian’s students thrive based on his enthusiasm, infectious joy and love of music. They love his easy going nature with lessons centered around their interests and constantly building on their strengths. Ian's classical piano training runs deep with a UVic degree and Conservatory diploma, and he brings that foundation to every style from rock to jazz. He also teaches beginner and intermediate guitar for students looking to pick up a second instrument.",
+      "With over a decade of teaching experience he’s guided hundreds of students of all ages towards an easier path for them specifically rather than a one size fits all approach. He has been through the rigours of over a decade in formal educational institutions and passes what he’s learned on to his students in light-hearted, easy-to-digest chunks based on their learning needs rather than a rigid disciplined system.",
+      "He’s become part of the iconography of Victoria constantly spotted by his students out for a rip on his longboard with his long hair flowing in the breeze and belting out lyrics over distorted guitars alongside his young students at recitals."
+    ],
+    "instruments": [
+      "piano",
+      "guitar",
+      "ukulele",
+      "bass",
+      "songwriting",
+      "music-theory"
+    ],
+    "styles": [
+      "Classical",
+      "Jazz",
+      "Pop",
+      "Rock",
+      "R n B",
+      "Metal"
+    ],
+    "areas": [
+      "gordon-head",
+      "oak-bay-fairfield",
+      "uptown-swan-lake"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "All ages. Guitar at beginner and intermediate levels",
+    "languages": [],
+    "credentials": [
+      "University of Victoria degree",
+      "Conservatory diploma",
+      "More than a decade of teaching"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3370.jpg",
+      "width": 400,
+      "height": 392,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Leah Cook",
+    "slug": "leah-cook",
+    "legacyId": 74,
+    "legacyPath": "/teacher/74/view",
+    "order": 5,
+    "featured": false,
+    "specialty": "Multi-Instrumental Foundations, Jazz Voice, Classical Voice, Audition Coaching, Performance",
+    "shortBio": "Leah creates a welcoming, engaging environment where students build confidence across pop, jazz, classical, Broadway, and singer-songwriter styles while developing technique, stage presence, and audition skills.",
+    "bio": [
+      "Leah creates a welcoming, engaging learning environment where her students can become confident in their musical abilities. She was born and raised in California, moving to Victoria to pursue a bachelors in Voice at the University of Victoria, with a focus on performance.",
+      "Her years of experience in music led her to play guitar in a musical theatre pit band, sing in various honor choirs and perform in high-level voice and jazz ensembles. She is a two-time nominee for Orange County’s Artist of the Year award for her studies in jazz and bossa nova. Her performance experience in both formal settings and less-formal bands allows her to teach students a variety of styles and techniques, along with stage presence when performing and audition coaching.",
+      "Whether her students are interested in singing pop, jazz, classical, Broadway tunes or singer-songwriter favorites, Leah’s knowledge of instrumentation and voice will guide them to a result they will be proud of.",
+      "The bottom line is that Leah wants her students to have fun, learn technical skills and achieve their musical goals."
+    ],
+    "instruments": [
+      "voice",
+      "guitar",
+      "piano",
+      "ukulele",
+      "bass",
+      "songwriting",
+      "improvisation",
+      "foundational-piano"
+    ],
+    "styles": [
+      "Classical",
+      "Jazz",
+      "Musical Theatre",
+      "Pop"
+    ],
+    "areas": [
+      "james-bay-downtown",
+      "oak-bay-fairfield"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Voice studies at the University of Victoria",
+      "Two-time nominee, Orange County's Artist of the Year"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/8864.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Bela Chavez",
+    "slug": "bela-chavez",
+    "legacyId": 71,
+    "legacyPath": "/teacher/71/view",
+    "order": 6,
+    "featured": false,
+    "specialty": "Piano and Multi-Instrumental Foundations",
+    "shortBio": "Bela is a multi-instrumentalist specializing in lessons for young beginners. With training in Early Learning and Childcare and inspiration from the Suzuki Method, she creates engaging lessons that help children build confidence and enjoy making music across a range of instruments. Bela also offers lessons in Spanish.",
+    "bio": [
+      "Bela’s students are as versatile as her abilities. New students can try their hand at six separate instruments, and she’ll be there to take them down the path for years on whatever instrument clicks. Young students benefit from her ability to keep lessons fun and engaging with games and flash cards, and older students rave over her patient, structured approach as she makes complex pieces feel easy. No matter the student’s age, experience, or instrument, Bela leans into positive reinforcement as the backbone of her methodology. With inspiration from the Suzuki Method, she focuses on listening, curiosity, and celebrating the little wins throughout the entire process while keeping an eye towards the students’ goals.",
+      "Currently completing studies in Early Learning and Childcare, Bela brings a strong understanding of child development and pedagogy to her teaching. She also plays in a Latin Rock Band and knows how to get more experienced students to where they need to be to play in a group setting. Bela teaches students in Langford, Colwood, and across the West Shore, and is passionate about helping musicians build a lifelong love of music."
+    ],
+    "instruments": [
+      "piano",
+      "guitar",
+      "ukulele",
+      "voice",
+      "songwriting",
+      "improvisation",
+      "music-theory",
+      "saxophone",
+      "violin"
+    ],
+    "styles": [
+      "Classical",
+      "Suzuki Method",
+      "Beginner Pop",
+      "Children’s Songs",
+      "Folk"
+    ],
+    "areas": [
+      "esquimalt-vic-west",
+      "langford",
+      "view-royal"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Young beginners through older students",
+    "languages": [
+      "Spanish"
+    ],
+    "credentials": [
+      "Studying Early Learning and Childcare",
+      "Draws on the Suzuki Method"
+    ],
+    "status": "limited",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3585.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.48,
+      "cy": 0.5,
+      "window": 0.56
+    }
+  },
+  {
+    "name": "Amanda Coates",
+    "slug": "amanda-coates",
+    "legacyId": 77,
+    "legacyPath": "/teacher/77/view",
+    "order": 7,
+    "featured": false,
+    "specialty": "Jazz Flute and RCM Piano",
+    "shortBio": "Amanda is a piano and flute teacher who loves getting kids excited about music. With over 10 years playing classical, jazz, and pop, she turns lessons into play",
+    "bio": [
+      "Amanda's students light up when it's lesson day. As a piano and flute teacher who loves getting kids excited about music, she turns practice into play, weaving in games, curiosity, and the songs her students already love. In-home lessons feel less like a chore and more like the best part of the week. With over 10 years on both piano and flute and a range that stretches from classical RCM to jazz, she meets beginner and returning students wherever their spark is and helps them chase it.",
+      "In Amanda's lessons, students lead the way. She follows their curiosity, letting them take ownership of what they explore, and distills her Royal Conservatory training into small, manageable steps that make progress feel natural and fun. Whether it's a first piano lesson in Victoria or the next stage of a young flutist's journey, her students don't just learn music, they fall in love with it, and keep coming back excited for what's next."
+    ],
+    "instruments": [
+      "flute",
+      "piano",
+      "music-theory"
+    ],
+    "styles": [
+      "Classical",
+      "Jazz",
+      "Pop",
+      "Contemporary"
+    ],
+    "areas": [
+      "gordon-head",
+      "royal-oak-cordova-bay"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Beginner and returning students",
+    "languages": [],
+    "credentials": [
+      "Royal Conservatory training",
+      "More than 10 years on piano and flute"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/8901.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Trista Monet-Lang",
+    "slug": "trista-monet-lang",
+    "legacyId": 53,
+    "legacyPath": "/teacher/53/view",
+    "order": 8,
+    "featured": false,
+    "specialty": "Jazz and Pop Voice, Multi-Instrumental Foundations",
+    "shortBio": "With years of experience teaching, performing and making professional studio recordings, Trista helps students to find their own voices and build a foundation through whatever instrument path they choose.",
+    "bio": [
+      "Trista’s students build confidence to express themselves through whatever instrument path they choose. They tend to have a spark and need someone who can provide structure to channel their artistry rather than drill it out of them. Her multi-instrument, multi-genre versatility means she can meet students where their interests lie today and tie it in with the steps on the road to making beautiful music.",
+      "With a studio on Cadboro Bay Rd and the ability to deliver in-home lessons across Oak Bay, she is positioned to keep things logistically simple so students can focus on their craft. Her students draw on a wealth of experience as she collectively pulls inspiration from producing her own albums to pursuing her Bachelor of Music in Voice.",
+      "Trista is able to help students across a range of instruments from learning their first melody, to writing their first song, to recording something to share with friends and family. She’s walked the path before and knows that it’s not always a straight line but that it is always filled with joy.",
+      "Trista hosts lessons at her studio at 2724 Cadboro Bay Road."
+    ],
+    "instruments": [
+      "voice",
+      "guitar",
+      "piano",
+      "ukulele",
+      "music-production",
+      "songwriting",
+      "music-theory"
+    ],
+    "styles": [
+      "Jazz",
+      "Musical Theatre",
+      "Pop"
+    ],
+    "areas": [
+      "oak-bay-fairfield"
+    ],
+    "city": "victoria",
+    "formats": [
+      "studio"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Pursued a Bachelor of Music in Voice",
+      "Self-produced recording artist"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3612.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Joshua Amendt-Moylan",
+    "slug": "joshua-amendt-moylan",
+    "legacyId": 49,
+    "legacyPath": "/teacher/49/view",
+    "order": 9,
+    "featured": false,
+    "specialty": "Advanced Guitar and Multi-instrumental foundations",
+    "shortBio": "Joshua is a talented and versatile teacher who covers multiple instruments and styles. His approach is easy going and he's extremely knowledgeable.",
+    "bio": [
+      "Josh’s students benefit from his low-pressure, no-ego approach to both guitar and piano. Over the years, hundreds of his students have connected with his love of music as someone who knows the fundamentals that separate noodling from real playing. Joshua is a teacher who took the long road, from school band trumpet to ACDC riffs full volume to Grade 8 Conservatory piano to a Bachelor of Music in classical guitar, and can distill all of it into making his students better musicians.",
+      "Josh teaches across Cordova Bay and from his home studio in the Gorge. Perpetually ‘waitlist only,’ students should sign up quick when he has availability as it never lasts long. His students leave with solid technique, a daily practice habit, and the drive to keep improving. He still gets the Led out sometimes, but he understands the importance of knowing the fundamentals in music and the powerful influence of exploring every genre under the sun."
+    ],
+    "instruments": [
+      "guitar",
+      "piano",
+      "ukulele",
+      "bass"
+    ],
+    "styles": [
+      "Classical",
+      "Pop",
+      "Rock",
+      "Jazz"
+    ],
+    "areas": [
+      "gordon-head",
+      "royal-oak-cordova-bay",
+      "uptown-swan-lake",
+      "view-royal"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home",
+      "studio"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Bachelor of Music in classical guitar",
+      "Grade 8 Conservatory piano"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3182.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Nicholas Le",
+    "slug": "nicholas-le",
+    "legacyId": 72,
+    "legacyPath": "/teacher/72/view",
+    "order": 10,
+    "featured": false,
+    "specialty": "Classical Piano",
+    "shortBio": "Nicholas is an award winning classical pianist with international teaching experience.",
+    "bio": [
+      "Nicholas’s students thrive with structure and consistency, they like things to be predictable and make incremental improvements with each lesson. Whether working from a book or dissecting their favorite songs, they know what each lesson will look like and how to be successful within this routine. Nicholas builds his lesson plans based on his own past success as an award-winning solo and ensemble performer. When a student knows what to expect and how to pile up a series of small wins lesson over lesson, they propel forward based on the same momentum that Nicholas has built into his own relationship with music.",
+      "Parents of routine-oriented students will be happy to learn that Nicholas also likes to push his students outside their comfort zones in a safe and predictable way to keep growing as musicians and people. He’s also keen to break down any student’s interest into bite-sized musical pieces fine tuned to their skill level in a way that keeps their engagement and momentum going. Structure and Fun aren’t mutually exclusive though, Nicholas has supplemented his classical accomplishments with high energy performances across B.C. in his V-Pop band (Vietnamese Pop) and encourages his students to find that same passion within themselves."
+    ],
+    "instruments": [
+      "piano",
+      "music-theory"
+    ],
+    "styles": [
+      "Classical",
+      "Contemporary Pop",
+      "Jazz",
+      "Vietnamese Pop"
+    ],
+    "areas": [
+      "esquimalt-vic-west",
+      "gorge-tillicum"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Students who like structure and routine",
+    "languages": [
+      "Vietnamese"
+    ],
+    "credentials": [
+      "Award-winning solo and ensemble performer",
+      "International teaching experience"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3617.jpg",
+      "width": 600,
+      "height": 558,
+      "cx": 0.5,
+      "cy": 0.48,
+      "window": 0.52
+    }
+  },
+  {
+    "name": "Lauren Steinmann",
+    "slug": "lauren-steinmann",
+    "legacyId": 43,
+    "legacyPath": "/teacher/43/view",
+    "order": 11,
+    "featured": false,
+    "specialty": "Pop Voice and Musical Theatre",
+    "shortBio": "With a background in musical theatre and choir, Lauren brings a playful, adventurous energy to lessons while also grounding students in ear training and musical fundamentals",
+    "bio": [
+      "Lauren’s students benefit from her playful adventurous energy as she helps students develop the skills they need to not only take to the stage but feel at home there. Her students have acquired her infectious love of music and performance through lessons grounded in games that improve ear training and musical fundamentals. Students can learn from a rich diversity of vocal techniques and traditions while getting instruction in piano or ukulele to accompany themselves.",
+      "Beyond teaching, Lauren performs, writes, and collaborates with fellow musicians, and has even produced and acted in her own plays, including shows at the Fringe Festival. These experiences enrich her creative approach to teaching and help her to show the path to young theatre kids in the making."
+    ],
+    "instruments": [
+      "voice",
+      "songwriting",
+      "improvisation",
+      "music-theory",
+      "foundational-piano"
+    ],
+    "styles": [
+      "Classical",
+      "Pop",
+      "Contemporary",
+      "Broadway",
+      "Jazz",
+      "Folk",
+      "Musical Theatre",
+      "Choral",
+      "Disney"
+    ],
+    "areas": [
+      "james-bay-downtown",
+      "oak-bay-fairfield"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Performer and playwright, including Fringe Festival shows"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3520.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Matthew Hadfield",
+    "slug": "matthew-hadfield",
+    "legacyId": 70,
+    "legacyPath": "/teacher/70/view",
+    "order": 12,
+    "featured": false,
+    "specialty": "Rock and Blues Guitar",
+    "shortBio": "Matt (he/him) has been playing guitar for over 10 years, focusing on building a strong blues base to expand his repertoire to include rock, punk, ska, funk and pop. He also has experience singing in choir, jazz, and musical theatre settings",
+    "bio": [
+      "Matthew’s students get a solid introduction to music no matter where they’re coming from. Whether it's adults or kids, guitar or piano, structured routines or high-energy engagement, Matthew meets them where they are. Students feel like music is easy with Matthew as he makes connection points that are relevant and age appropriate.",
+      "With over a decade of guitar experience rooted in blues and branching into rock, punk, funk and pop, Matthew brings a wide musical toolkit to every lesson. He got his start on piano and has spent time with saxophone, choir and musical theatre, giving him the range to connect with students no matter what sparks their interest. His approach is to ground students in the fundamentals of whatever genre excites them, then hand them the tools to start creating on their own."
+    ],
+    "instruments": [
+      "guitar",
+      "ukulele",
+      "voice",
+      "bass",
+      "improvisation",
+      "foundational-piano"
+    ],
+    "styles": [
+      "Rock",
+      "Blues",
+      "Jazz",
+      "Punk",
+      "Ska",
+      "Funk",
+      "Pop"
+    ],
+    "areas": [
+      "gordon-head",
+      "gorge-tillicum",
+      "oak-bay-fairfield",
+      "uptown-swan-lake"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Adults and kids",
+    "languages": [],
+    "credentials": [
+      "More than a decade of guitar"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3575.jpg",
+      "width": 600,
+      "height": 558,
+      "cx": 0.49,
+      "cy": 0.5,
+      "window": 0.58
+    }
+  },
+  {
+    "name": "Arturo Cuellar",
+    "slug": "arturo-cuellar",
+    "legacyId": 64,
+    "legacyPath": "/teacher/64/view",
+    "order": 13,
+    "featured": false,
+    "specialty": "Classical Piano",
+    "shortBio": "Arturo has been refining his gentle yet structured approach to teaching piano for the past twenty years, teaching students both locally and internationally.",
+    "bio": [
+      "Arturo has guided hundreds of students to go on to become dedicated, thriving musicians with over 20+ years of international teaching experience. He provides a patient, no-pressure environment for students who are ready to take piano seriously and encourages them to take joy in the milestones along the path towards building technique, working through challenging repertoire and seeing real measurable progress over time.",
+      "Arturo also strengthens his students’ versatility by employing his experience teaching music in the traditions North America, South America and Europe. This wide international background gives him many creative approaches to make music exciting and accessible to everyone."
+    ],
+    "instruments": [
+      "piano",
+      "music-theory",
+      "foundational-piano"
+    ],
+    "styles": [
+      "Classical",
+      "Pop",
+      "Jazz"
+    ],
+    "areas": [
+      "gordon-head",
+      "royal-oak-cordova-bay",
+      "view-royal"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Students ready to take piano seriously",
+    "languages": [
+      "Spanish"
+    ],
+    "credentials": [
+      "More than 20 years of international teaching"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/8894.jpg",
+      "width": 600,
+      "height": 558,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Cavan Cornelius",
+    "slug": "cavan-cornelius",
+    "legacyId": 73,
+    "legacyPath": "/teacher/73/view",
+    "order": 14,
+    "featured": false,
+    "specialty": "Advanced Violin and Viola",
+    "shortBio": "Multi-instrumentalist specializing in violin and viola, with instruction available on piano and guitar.",
+    "bio": [
+      "Cavan's students learn early that while instruments and techniques vary, the foundational spirit of music stays the same, and that understanding is what makes them real musicians. Whether absorbing his expertise on the viola and violin, or getting a strong sense of the fundamentals on piano or guitar, students benefit from a slow steady pace built on a consistent series of little wins. By adding popular songs, fun activities and musical games to lessons, Cavan keeps lessons engaging. Cavan’s goal is to help his students to connect musically, learn proper technique for their instruments, gain the ability to play in different styles of music and most importantly to have fun while playing.",
+      "A third-year UVic music and computer science student, Cavan plays viola in symphonic and chamber settings and double bass in the jazz band, experience that shows up in his ability to adapt to whatever style a student brings to the lesson."
+    ],
+    "instruments": [
+      "violin",
+      "guitar",
+      "piano",
+      "music-theory",
+      "viola"
+    ],
+    "styles": [
+      "Classical",
+      "Jazz",
+      "Pop",
+      "Folk",
+      "Rock",
+      "Chamber",
+      "Orchestral"
+    ],
+    "areas": [
+      "gordon-head",
+      "oak-bay-fairfield"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Third-year UVic music and computer science student",
+      "Plays in symphonic, chamber and jazz ensembles"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/8859.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Majid Abhari",
+    "slug": "majid-abhari",
+    "legacyId": 48,
+    "legacyPath": "/teacher/48/view",
+    "order": 15,
+    "featured": false,
+    "specialty": "Advanced Piano",
+    "shortBio": "With a decade dedicated to piano instruction, Majid blends classical and popular genres in his highly structured and compassionate approach to teaching piano.",
+    "bio": [
+      "Some students require a certain type of teacher to thrive. Majid is a rare teacher who gets through to everyone. His structured, patient approach gives students who may have felt frustrated or stuck a clear path forward with measurable progress they can see and feel. Whether they're children or adults, beginners catching up or advancing players looking to break through a plateau, his students thrive because he meets them exactly where they are and builds a plan around how they learn best.",
+      "With over a decade of dedicated international piano instruction, Majid brings deep classical training and technical precision to every lesson. His experience spans students of all ages, backgrounds, and skill levels, and it's that range that makes him especially effective with students who need something different from what they've had before. Perpetually 'waitlist only,' students should sign up quickly when he has availability, as it never lasts long."
+    ],
+    "instruments": [
+      "piano"
+    ],
+    "styles": [
+      "Classical",
+      "Pop",
+      "Jazz"
+    ],
+    "areas": [
+      "langford",
+      "view-royal"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Children and adults, beginner to advancing",
+    "languages": [],
+    "credentials": [
+      "More than a decade of international piano teaching"
+    ],
+    "status": "ask",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3240.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Kalia Kryvenchuk",
+    "slug": "kalia-kryvenchuk",
+    "legacyId": 60,
+    "legacyPath": "/teacher/60/view",
+    "order": 16,
+    "featured": false,
+    "specialty": "",
+    "shortBio": "Kalia's students get familiar favourites, from Disney and Broadway to Taylor Swift, taught with Royal Conservatory and university training behind them.",
+    "bio": [
+      "Kalia’s students count the days to their next lessons. They work hard each week to make sure that they have something special to share with her and walk away with a clear idea of how to keep growing. She introduces them to the world of music and makes it fun with familiar favorites like songs from Disney, Broadway and Taylor Swift. She distills her Royal Conservatory and University training into manageable bits of information in an exploratory and creative space that encourages students to take control of their own learning.",
+      "Each year at YourPlace Recitals Kalia’s students take to the stage for the first time, brimming with confidence as they show their progress to friends, families and strangers alike. Perpetually ‘waitlist only,’ students should sign up quick when she has availability as it never lasts long. Her students tend to stay with her for years, as she’s always there at the next step of their musical path."
+    ],
+    "instruments": [
+      "piano",
+      "voice"
+    ],
+    "styles": [
+      "Classical",
+      "Pop",
+      "Jazz",
+      "Rock",
+      "Opera",
+      "Choir",
+      "Musical Theatre"
+    ],
+    "areas": [
+      "gordon-head",
+      "oak-bay-fairfield",
+      "uptown-swan-lake"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Royal Conservatory and university training"
+    ],
+    "status": "waitlist",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3431.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Brian Whitman",
+    "slug": "brian-whitman",
+    "legacyId": 66,
+    "legacyPath": "/teacher/66/view",
+    "order": 17,
+    "featured": false,
+    "specialty": "Classical Piano",
+    "shortBio": "Brian continues his studies in composition and performance at the University of Victoria. He has a structured approach to lessons with emphasis on building a strong foundation while keeping learning fun and rewarding.",
+    "bio": [
+      "Gordon Head, James Bay/Downtown, Oak Bay/Fairfield/Downtown, Uptown/Swan Lake",
+      "Brian’s students not only learn the essence of musicality, but they also learn to come out of their shells and share their gifts confidently with the world. He specializes in making his students feel comfortable without overwhelming them. He believes students learn best when they feel encouraged, supported, and free to explore music they genuinely enjoy.",
+      "Brian is currently studying composition and performance at UVic with plans to pursue graduate studies, music isn't a side gig, it's his life's work. When he's not at the piano, you'll find him volunteering at the local astronomy club or buried in a classic novel, passions he often shares with like-minded students."
+    ],
+    "instruments": [
+      "piano",
+      "guitar",
+      "ukulele"
+    ],
+    "styles": [],
+    "areas": [
+      "gordon-head",
+      "james-bay-downtown",
+      "oak-bay-fairfield",
+      "uptown-swan-lake"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Studying composition and performance at UVic"
+    ],
+    "status": "waitlist",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3495.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.49,
+      "cy": 0.48,
+      "window": 0.58
+    }
+  },
+  {
+    "name": "May Basbaum",
+    "slug": "may-basbaum",
+    "legacyId": 40,
+    "legacyPath": "/teacher/40/view",
+    "order": 18,
+    "featured": false,
+    "specialty": "",
+    "shortBio": "Structured, gentle piano lessons where students know what to expect. May is especially good with young learners at the very start.",
+    "bio": [
+      "May's students look forward to piano every week. They stick with her for years and it’s not hard to see why. With 10 years at the Conservatory and RCM Level 10, May brings a structured, gentle approach to lessons where students know exactly what to expect and how to use momentum to maintain steady progress. Whether working from a book or choosing their own songs, the predictable routine of building their skillset from the ground up will help students develop their skills beyond the world of music.",
+      "May is especially great with young learners just beginning their piano journey across View Royal and Tillicum. She starts with the fundamentals and methodically builds out the practice habits and technique that will carry students through the RCM grades for years to come. Her gentle patience makes her a natural fit for kids who need encouragement more than pressure to fall in love with the instrument."
+    ],
+    "instruments": [
+      "piano"
+    ],
+    "styles": [
+      "Classical",
+      "Pop",
+      "Contemporary",
+      "Musical Theatre",
+      "Jazz"
+    ],
+    "areas": [],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Young learners starting piano",
+    "languages": [],
+    "credentials": [
+      "RCM Level 10",
+      "Ten years at the Conservatory"
+    ],
+    "status": "waitlist",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/8610.jpg",
+      "width": 600,
+      "height": 558,
+      "cx": 0.48,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Hannah Nickel",
+    "slug": "hannah-nickel",
+    "legacyId": 56,
+    "legacyPath": "/teacher/56/view",
+    "order": 19,
+    "featured": false,
+    "specialty": "",
+    "shortBio": "Hannah's students are serious about music and thrive with a steady push towards disciplined habits, from audition prep to stage presence.",
+    "bio": [
+      "Over the years, Hannah’s students have aced conservatory exams, knocked out live performances, and progressed at accelerated rates. This is because Hannah’s students are serious about music and thrive with a steady, motivated push towards disciplined habits. She gives 100% and expects the same, consistently helping to instill dedicated practice habits required for musical excellence, no matter what level her students may be at.",
+      "Her students benefit from a teacher who doesn't just teach performance, she lives it. Hannah's active stage career means she brings real-world experience back into every lesson, from audition prep to stage presence.",
+      "Hannah's love of singing and performing led her to pursue a Bachelor's and Master's degree in music performance. Since moving to Victoria in 2021, she has appeared in featured roles and as a soloist with local groups, most recently as Josephine in H.M.S. Pinafore (Gilbert and Sullivan Society), and Betty Haynes in White Christmas (Victoria on Stage). Hannah also has experience in music directing for a youth production of Footloose with the Sooke Harbour Players."
+    ],
+    "instruments": [
+      "voice",
+      "piano"
+    ],
+    "styles": [
+      "Classical",
+      "Pop",
+      "Rock",
+      "Opera",
+      "Choir"
+    ],
+    "areas": [
+      "royal-oak-cordova-bay",
+      "uptown-swan-lake",
+      "view-royal"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": "Committed students at any level",
+    "languages": [],
+    "credentials": [
+      "Bachelor's and Master's degrees in music performance"
+    ],
+    "status": "waitlist",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3474.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Jaime Kozak",
+    "slug": "jaime-kozak",
+    "legacyId": 11,
+    "legacyPath": "/teacher/11/view",
+    "order": 20,
+    "featured": false,
+    "specialty": "Advanced voice and multi-instrumental foundations",
+    "shortBio": "Jaime's playful, exploratory lessons in voice, piano, guitar, and ukulele make her a waitlist-only favorite across Gordon Head and Oak Bay.",
+    "bio": [
+      "Jaime’s students quickly develop into versatile musicians as they are able to learn a wide variety of instruments and how they fit together. She has guided hundreds of voice, piano, guitar, and ukulele students through a non-traditional, playful, and exploratory path to growing both in the craft of music and their love for it.",
+      "Having been diagnosed with ADHD herself, Jaime is keenly aware of what it takes to thrive musically within that framework. Jaime weaves listening, learning, movement, and even coloring into her lessons to keep students excited to see her week after week. Through this gentle and expressive approach, she has seen tremendous growth in her students as dozens perform live each year. With a degree in Classical Vocal Performance from University of Victoria Jaime is perpetually ‘waitlist only.’ Students should sign up quickly when she has availability, as it never lasts long. She tends to become a personality staple in households, almost like a favorite relative coming to visit families across Gordon Head and Oak Bay."
+    ],
+    "instruments": [
+      "voice",
+      "piano",
+      "ukulele",
+      "foundational-guitar"
+    ],
+    "styles": [
+      "Pop",
+      "Choral",
+      "Classical",
+      "Spiritual",
+      "Rock",
+      "Songwriting"
+    ],
+    "areas": [
+      "gordon-head",
+      "james-bay-downtown",
+      "oak-bay-fairfield"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "University of Victoria degree in Classical Vocal Performance"
+    ],
+    "status": "waitlist",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3380.jpg",
+      "width": 400,
+      "height": 392,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Jesse Horwood",
+    "slug": "jesse-horwood",
+    "legacyId": 1,
+    "legacyPath": "/teacher/1/view",
+    "order": 21,
+    "featured": false,
+    "specialty": "",
+    "shortBio": "Jesse founded YourPlace. He lets students guide the lesson while keeping the balance between fun and discipline.",
+    "bio": [
+      "I wear many hats in my life. I’m a father, a husband, a musician, a band leader/manager, a board member for the Victoria BC Ska and Reggae Society, and I’m now adding local business owner to the mix. One role that I’ve played for the past 17 years is that of a music teacher.",
+      "Throughout the years I’ve learned a lot about students of all ages and backgrounds. I generally let the students guide the lesson while steering them towards the all important balance between fun and discipline.",
+      "*Please note that Jesse is currently at capacity and not accepting any new students*"
+    ],
+    "instruments": [
+      "guitar",
+      "ukulele"
+    ],
+    "styles": [
+      "Rock",
+      "Funk",
+      "Reggae",
+      "Classical"
+    ],
+    "areas": [
+      "uptown-swan-lake"
+    ],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "17 years of teaching",
+      "Owner of YourPlace Music School"
+    ],
+    "status": "full",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/3282.jpg",
+      "width": 572,
+      "height": 560,
+      "cx": 0.51,
+      "cy": 0.5,
+      "window": 0.6
+    }
+  },
+  {
+    "name": "Nat Watson",
+    "slug": "nat-watson",
+    "legacyId": 79,
+    "legacyPath": "/teacher/79/view",
+    "order": 22,
+    "featured": false,
+    "specialty": "",
+    "shortBio": "Nat coordinates lessons and schedules for YourPlace, and holds a degree in music production and digital design.",
+    "bio": [
+      "Nat is the Administrative Coordinator for YourPlace Music, keeping lessons, schedules and communication running smoothly between families and our teachers. He holds a degree in music production and digital design, and spent many years in live sound production for events.",
+      "Before joining YourPlace, Nat spent over 12 years as a developer, building digital products and services for clients including Nintendo and Pokémon. Music has always stayed part of his life, and he loves seeing students find the part of music that clicks for them, whether that’s playing, writing or recording."
+    ],
+    "instruments": [
+      "piano",
+      "music-production"
+    ],
+    "styles": [],
+    "areas": [],
+    "city": "victoria",
+    "formats": [
+      "in-home"
+    ],
+    "fit": null,
+    "languages": [],
+    "credentials": [
+      "Degree in music production and digital design"
+    ],
+    "status": "waitlist",
+    "portrait": {
+      "url": "https://yourplace-images.s3.filebase.com/9212.jpg",
+      "width": 600,
+      "height": 588,
+      "cx": 0.48,
+      "cy": 0.47,
+      "window": 0.54
+    }
+  }
+]

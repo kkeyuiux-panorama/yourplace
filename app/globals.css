@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* 1. The YourPlace palette. Nothing else in the project names a raw color. */
+  --color-yp-yellow: #ffc935;
+  --color-yp-orange: #f94a15;
+  --color-yp-navy: #181d31;
+  --color-yp-cream: #f8ecbc;
+  --color-yp-teal: #54726c;
+
+  /* 2. Roles, built only from the five colors above plus white. */
+  --color-soft: color-mix(in srgb, var(--color-yp-cream) 34%, #fff);   /* quiet page sections */
+  --color-warm: var(--color-yp-cream);                                  /* warm sections, map land */
+  --color-brand: var(--color-yp-yellow);                                /* first screens, map pins, selected filters */
+  --color-water: var(--color-yp-teal);                                  /* maps, booking sections */
+  --color-on-water: #fff;                                               /* 5.1:1 on teal */
+  --color-inverse: var(--color-yp-navy);                                /* footer, table heads */
+  --color-body: var(--color-yp-navy);                                   /* text */
+  --color-muted: color-mix(in srgb, var(--color-yp-navy) 78%, #fff);    /* secondary text */
+  --color-line: color-mix(in srgb, var(--color-yp-navy) 16%, #fff);     /* dividers */
+  --color-field: color-mix(in srgb, var(--color-yp-navy) 58%, #fff);    /* input borders, over 3:1 */
+  --color-action: var(--color-yp-orange);                               /* the one primary action */
+  --color-action-hover: color-mix(in srgb, var(--color-yp-orange) 82%, #fff);
+  --color-on-action: var(--color-yp-navy);                              /* 4.8:1; white would be only 3.5:1 */
+  --color-accent: var(--color-yp-orange);                               /* underlines and marks, never small text */
+  --color-danger: color-mix(in srgb, var(--color-yp-orange) 70%, var(--color-yp-navy)); /* error text */
+  --color-focus: var(--color-yp-navy);
+
+  --color-peach: color-mix(in srgb, var(--color-yp-orange) 34%, #fff);  /* one instrument card, and step tiles */
+
+  --font-display: var(--font-montserrat), sans-serif;
+  --font-sans: var(--font-atkinson), sans-serif;
+  --breakpoint-xs: 26rem;
+
+  /* 3. Type: eight styles plus one for the homepage headline. Tailwind's default sizes are switched off, so a one-off can't slip in. */
+  --text-*: initial;
+  --text-hero: clamp(2.25rem, 10.8vw, 3.75rem); --text-hero--line-height: 0.98;
+  --text-h1: clamp(2.25rem, 5.2vw, 4.25rem);   --text-h1--line-height: 1.04;
+  --text-h2: clamp(1.75rem, 3.4vw, 2.75rem);   --text-h2--line-height: 1.1;
+  --text-h3: 1.5rem;                           --text-h3--line-height: 1.25;
+  --text-h4: 1.25rem;                          --text-h4--line-height: 1.3;
+  --text-lead: 1.125rem;                       --text-lead--line-height: 1.6;
+  --text-copy: 1.0625rem;                      --text-copy--line-height: 1.6;
+  --text-small: 1rem;                          --text-small--line-height: 1.5;
+  --text-label: 0.875rem;                      --text-label--line-height: 1.3;
+}
+
+/* The white bar that stays on screen. Anchors and keyboard focus stop just below it. */
+:root { --bar: 4.5rem; }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 0.5rem); }
+  body { @apply bg-white font-sans text-copy text-body antialiased; }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight text-balance; }
+  h1 { @apply text-h1 tracking-[-0.035em]; }
+  h2 { @apply text-h2 tracking-[-0.025em]; }
+  h3 { @apply text-h4; }
+  p { @apply text-pretty; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 3px #fff; }
+  summary { cursor: pointer; }
+  ::selection { background: var(--color-brand); color: var(--color-body); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8; }
+  .section { @apply py-10 sm:py-20; }
+  .link { @apply font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:decoration-4; }
+  .field { @apply block min-h-12 w-full rounded-lg border-2 border-field bg-white px-4 py-2 text-small text-body; }
+  /* Our own arrow, 16px from the edge in every browser. The drawing uses the navy from the palette. */
+  select.field { appearance: none; padding-right: 2.75rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23181d31' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1rem center / 0.75rem; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  /* The gable from the logo: every photo sits inside "your place". */
+  .house { clip-path: polygon(50% 0, 100% 11%, 100% 100%, 0 100%, 0 11%); }
+  .pin-shape { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+  /* A numbered spot, on the map and beside the same name in the list. */
+  .map-label { font-family: var(--font-display); font-weight: 700; fill: var(--color-body); text-anchor: middle; pointer-events: none; }
+  .map-area { fill: var(--color-warm); stroke: var(--color-water); stroke-width: 7; stroke-linejoin: round; transition: fill 150ms, translate 200ms; }
+  .map-area[data-active="true"] { fill: var(--color-brand); }
+  .map-area[data-room="true"] { fill: var(--color-brand); }
+  a[data-on] > .map-area { fill: #fff; translate: 0 -5px; }
+  a[data-on] > .map-label { translate: 0 -5px; }
+  a:hover > .map-area, a:focus-visible > .map-area { fill: #fff; }
+  a:focus-visible > .map-area { stroke: var(--color-focus); }
+  svg a:focus-visible { outline: none; box-shadow: none; }
+}
+
+/* The musical layer. Buttons press like piano keys, and decoration plays once for under five seconds, then rests. */
+@layer components {
+  .press { box-shadow: 0 3px 0 var(--color-body); transition: translate 150ms, box-shadow 150ms, background-color 150ms; }
+  .press:hover { translate: 0 -1px; box-shadow: 0 4px 0 var(--color-body); }
+  .press:active { translate: 0 3px; box-shadow: 0 0 0 var(--color-body); transition-duration: 60ms; }
+  .press:focus-visible { box-shadow: 0 0 0 3px #fff; }
+  .lift { transition: translate 200ms, box-shadow 200ms, background-color 200ms, border-color 200ms; }
+  .lift:hover, .lift:focus-within { translate: 0 -4px; box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--color-body) 45%, transparent); }
+  .lift:active { translate: 0 0; box-shadow: none; transition-duration: 60ms; }
+  .card-pin { transform-origin: 50% 100%; transition: rotate 200ms; }
+  .card:hover .card-pin { rotate: -5deg; }
+  .sticker { box-shadow: 0 3px 0 var(--color-body); }
+  .pattern::before { content: ""; position: absolute; inset: 0; background: url("/notes.svg"); opacity: 0.045; pointer-events: none; }
+  .pattern-light::before { background-image: url("/notes-light.svg"); opacity: 0.08; }
+
+  /* Piano. --n white keys fit the width. */
+  .keys { --n: 8; }
+  .piano-white, .piano-black { position: absolute; top: 0; transition: background-color 150ms, height 150ms; }
+  .piano-white { left: calc(var(--k) * 100% / var(--n)); width: calc(100% / var(--n)); height: 100%; border-right: 2px solid var(--color-body); background: #fff; }
+  .piano-black { left: calc((var(--k) + 1) * 100% / var(--n)); width: calc(64% / var(--n)); height: 58%; translate: -50% 0; background: var(--color-body); border-radius: 0 0 6px 6px; z-index: 1; }
+  .piano-white:hover { background: var(--color-warm); }
+  .piano-white:active { background: var(--color-brand); }
+  .piano-black:hover { background: var(--color-water); }
+  .piano-black:active { background: var(--color-accent); height: 54%; }
+  .keys button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -5px; box-shadow: none; z-index: 2; }
+  .pop { position: absolute; bottom: 40%; left: 50%; pointer-events: none; animation: pop 900ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+}
+@media (min-width: 40rem) { .keys { --n: 15; } }
+@media (min-width: 64rem) { :root { --text-hero: clamp(3.5rem, 5.6vw, 4.875rem); } }
+
+@keyframes pop { from { translate: -50% 0; opacity: 1; } to { translate: calc(-50% + 14px) -96px; rotate: 14deg; opacity: 0; } }
+@keyframes bob { 50% { translate: 0 -7px; rotate: 5deg; } }
+@keyframes eq { 50% { scale: 1 0.35; } }
+@keyframes key { 50% { translate: 0 4px; } }
+@keyframes shake { 25% { translate: -1.4px 0; } 75% { translate: 1.4px 0; } }
+@keyframes carry { from { opacity: 0; translate: 5px 2px; } }
+@keyframes draw { 50% { translate: 13px -2px; } }
+@keyframes hit { 50% { rotate: -9deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bob { animation: bob 1.4s ease-in-out 3; }
+  .eq { transform-origin: bottom; }
+  [data-play] .eq { animation: eq 700ms ease-in-out 6; }
+  .instrument * { transform-box: fill-box; }
+  :is(a, .card):is(:hover, :focus-visible, :active) .instrument {
+    .key { animation: key 240ms ease-in-out; } .key-2 { animation-delay: 140ms; } .key-4 { animation-delay: 280ms; }
+    .strings { animation: shake 90ms linear 7; }
+    .wave { animation: carry 240ms ease-out both; } .wave-2 { animation-delay: 110ms; } .wave-3 { animation-delay: 220ms; }
+    .bow { animation: draw 480ms ease-in-out 2; }
+    .stick { transform-origin: 0 0; animation: hit 200ms ease-in-out 2; } .stick-2 { transform-origin: 100% 0; animation-direction: reverse; animation-delay: 100ms; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}

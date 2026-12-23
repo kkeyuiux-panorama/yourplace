@@ -1,0 +1,215 @@
+[
+  {
+    "category": "Lessons",
+    "question": "How much do music lessons cost at YourPlace Music school?",
+    "answer": "Most beginners take one 30-minute lesson a week, which costs $38 off-peak or online, or $44 at peak times.",
+    "link": {
+      "label": "See all prices",
+      "href": "/pricing"
+    }
+  },
+  {
+    "category": "Lessons",
+    "question": "Can I book longer lessons if multiple students in the same house take lessons?",
+    "answer": "Yes. If there are two or more students in your household taking lessons, we can arrange longer lesson times to accommodate them back-to-back or even together. This option makes scheduling easier and can offer better value for families. Please contact us to discuss the best setup for your household.",
+    "link": null
+  },
+  {
+    "category": "Lessons",
+    "question": "What age is best to start music lessons?",
+    "answer": "There’s no perfect age to begin. Readiness and interest are more important than age alone. Whether it’s piano, ukulele, or voice, the right time to start is when your child shows genuine curiosity and can focus for short periods. We generally recommend age five as a minimum for 30-minute lessons. In some cases, we can adapt the format. For example, we may offer a shorter lesson for a younger student if it follows a sibling’s session, or if the child shows a deep interest in music and a strong ability to focus. We’re always happy to talk through options and find the right fit.",
+    "link": null
+  },
+  {
+    "category": "Lessons",
+    "question": "How quickly will I or my child see progress?",
+    "answer": "Most students notice progress within the first couple of months. That could mean switching between chords smoothly, playing a recognizable melody, or singing with more confidence. Short, consistent practice at home helps the most.",
+    "link": null
+  },
+  {
+    "category": "Lessons",
+    "question": "How often should students practice?",
+    "answer": "For beginners, 15 to 30 minutes a day is ideal. The key is consistency. Daily practice, even in short bursts, is more effective than trying to cram before a lesson. For younger children, even five to ten minutes a few times a week can make a difference.",
+    "link": null
+  },
+  {
+    "category": "Lessons",
+    "question": "Is learning music difficult?",
+    "answer": "Learning music is a challenge, but it should feel rewarding, not frustrating. Everyone learns at a different pace. Some parts come easily, and others take more time. Our teachers adapt to each student’s learning style and make the process feel achievable and enjoyable.",
+    "link": null
+  },
+  {
+    "category": "Lessons",
+    "question": "How do students learn new songs?",
+    "answer": "We guide students to break songs into smaller sections, listen actively, and recognize patterns. Whether they’re learning piano, voice, guitar, or ukulele, we focus on slow, steady practice and building confidence through repetition and understanding.",
+    "link": null
+  },
+  {
+    "category": "Instruments",
+    "question": "What instruments does YourPlace Music teach?",
+    "answer": "We offer lessons in a wide range of instruments including guitar, piano, ukulele, voice, cello, saxophone, violin, and digital music production. If you don’t see your instrument listed, please ask. We may be able to connect you with a teacher who specializes in it.",
+    "link": null
+  },
+  {
+    "category": "Instruments",
+    "question": "Can teachers teach multiple instruments?",
+    "answer": "Yes. Each teacher’s profile shows the instruments they teach. You can explore our teachers and the instruments they offer in the teacher directory.",
+    "link": {
+      "label": "Browse teachers",
+      "href": "/teachers"
+    }
+  },
+  {
+    "category": "Instruments",
+    "question": "What should I look for when buying a piano, guitar, or ukulele?",
+    "answer": "Important factors include sound quality, how the instrument feels to play, and condition if purchasing used. We often recommend renting instruments first. Renting lets you try before making a larger investment and helps you find the right fit.",
+    "link": null
+  },
+  {
+    "category": "Instruments",
+    "question": "Do I need to have an instrument at home before starting lessons?",
+    "answer": "Having an instrument at home is ideal because regular practice between lessons is essential for progress. Some students borrow or rent an instrument when starting out. YourPlace Music teachers can guide you on choosing an instrument that suits your level and help with recommendations for obtaining one.",
+    "link": null
+  },
+  {
+    "category": "Instruments",
+    "question": "Can I learn digital music production with YourPlace Music?",
+    "answer": "Yes. We offer lessons in digital music using software such as GarageBand, Ableton Live, Logic Pro, and others. Our teachers support beginners and advanced students with composing, recording, mixing, and producing music digitally.",
+    "link": null
+  },
+  {
+    "category": "Instruments",
+    "question": "Are there age recommendations for specific instruments?",
+    "answer": "Piano, voice, and ukulele often suit younger beginners starting around age five. Instruments like violin, cello, and saxophone usually require more physical development, so they may be better for slightly older beginners. We always consider each student’s individual interest and readiness.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "How do I find the right music teacher for my child?",
+    "answer": "Finding the right teacher is about matching your child’s personality, learning style, and goals with an instructor who fits well. We recommend reviewing teacher profiles, reading about their teaching styles, and taking advantage of our free trial lessons to see who connects best with your child.",
+    "link": {
+      "label": "Browse teachers",
+      "href": "/teachers"
+    }
+  },
+  {
+    "category": "Teachers",
+    "question": "Should I choose a teacher based on their teaching style or experience?",
+    "answer": "A mix of both works best. Experience matters, but teaching style and personality often determine how well your child will engage and progress.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "Are YourPlace Music teachers background-checked and qualified?",
+    "answer": "Yes. All our teachers complete vulnerable sector criminal record checks. Our owner, Jesse, also observes teachers personally, including teaching his own children.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "Do teachers at YourPlace Music teach online as well as in-person?",
+    "answer": "Yes. We offer both in-person and online lessons depending on what works best for you.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "Can I switch teachers if the first one is not a good fit?",
+    "answer": "Absolutely. You are welcome to try different teachers until you find the right match.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "How do I know if a teacher is a good match for my skill level?",
+    "answer": "Our teachers are trained to work with a wide range of skill levels. The only exception might be if a student is advanced and the teacher is teaching an instrument that is not their primary focus. In those cases, feel free to discuss your needs with our administrative team.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "What qualifications or certifications do YourPlace Music teachers have?",
+    "answer": "Most of our teachers have university-level education in music. We may also work with instructors who have exceptional practical experience even if they do not have formal degrees.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "How do I schedule lessons with a teacher?",
+    "answer": "You can use our online booking calendars or sign up through our system. Our administrative team will then reach out to help find a lesson time that works for everyone.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "Can I request lessons with multiple instruments or teachers?",
+    "answer": "Yes, you can request lessons for multiple instruments or teachers.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "What happens if a teacher is sick or unavailable for a lesson?",
+    "answer": "If a teacher cancels a lesson, you will not be charged. For more details, please see our policy page.",
+    "link": {
+      "label": "Read the policies",
+      "href": "/policies"
+    }
+  },
+  {
+    "category": "Teachers",
+    "question": "Is there a way to trial a teacher before committing?",
+    "answer": "Yes. We offer free trial lessons so you can find the right teacher without any commitment.",
+    "link": {
+      "label": "Book a free trial",
+      "href": "/free-trial"
+    }
+  },
+  {
+    "category": "Teachers",
+    "question": "How do I communicate with my teacher outside of lessons?",
+    "answer": "For single lesson questions or quick communication, texting or calling your teacher is best. For ongoing scheduling or administrative questions, please contact our office by email or phone.",
+    "link": null
+  },
+  {
+    "category": "Teachers",
+    "question": "Are there group lesson options or only private lessons?",
+    "answer": "We offer group lessons as well as private ones. Contact us with your specific needs to learn more.",
+    "link": {
+      "label": "Contact us",
+      "href": "/contact"
+    }
+  },
+  {
+    "category": "Teachers",
+    "question": "What is the cancellation or rescheduling policy for lessons?",
+    "answer": "You can find full details on cancellations and rescheduling on our policies page.",
+    "link": {
+      "label": "Read the policies",
+      "href": "/policies"
+    }
+  },
+  {
+    "category": "Teachers",
+    "question": "Can teachers help prepare students for exams or performances?",
+    "answer": "Absolutely. Some of our teachers are certified through the Royal Conservatory of Music, and all have experience supporting students in performances and exams.",
+    "link": null
+  },
+  {
+    "category": "How we teach",
+    "question": "How does YourPlace Music approach teaching children at different ages?",
+    "answer": "Our teaching adapts to the age and development of each student. For ages 5 to 9, lessons focus on making music fun through games that build strength, listening skills, rhythm, and basic melodies. From 10 to 15, students move into more complex techniques and music theory, connecting those skills with songs they love. For adults, lessons focus on patience, self-confidence, and tailored challenges since adults have different strengths and needs.",
+    "link": null
+  },
+  {
+    "category": "How we teach",
+    "question": "What teaching methods does YourPlace Music use to build a strong musical foundation?",
+    "answer": "We combine skill-building, technique, music theory, performance, and music literacy, using different methods for different age groups. Our lessons always balance structured learning with creativity and student interests to keep music engaging and meaningful.",
+    "link": null
+  },
+  {
+    "category": "How we teach",
+    "question": "How does YourPlace Music keep lessons fun and motivating for kids?",
+    "answer": "Especially with younger students, we use games like the Dinosaur Game, Musical Hangman, and the Dark Wizard Race to make practicing feel like play. Students also choose songs they love and are introduced to new styles, keeping lessons fresh and exciting.",
+    "link": null
+  },
+  {
+    "category": "How we teach",
+    "question": "What is the goal of learning music at YourPlace Music?",
+    "answer": "Our goal is to ignite a lasting passion for music. We want students to see music not as a chore, but as a creative outlet, a source of joy, and part of their identity. We support each student in developing skills that allow them to enjoy music deeply, whether as a hobby or a future career.",
+    "link": null
+  }
+]
