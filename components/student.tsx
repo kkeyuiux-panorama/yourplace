@@ -1,6 +1,7 @@
 import { titleCase } from "@/lib/title-case";
 import { ClerkFailed } from "@clerk/nextjs";
 import type { ReactNode } from "react";
+import { accountsOn } from "@/lib/accounts";
 import { getSettings } from "@/lib/content";
 
 /** Shared frame for login and sign-up: a short welcome on the left, the Clerk form on the right. */
@@ -12,13 +13,13 @@ export async function StudentFrame({ title, lede, children }: { title: string; l
         <div className="lg:pt-10">
           <h1>{titleCase(title)}</h1>
           <p className="mt-5 max-w-[34rem] text-lead">{lede}</p>
-          <div className="mt-8 max-w-[34rem] border-t-2 border-brand pt-5 max-lg:hidden"><PortalNote url={s.portalUrl} /></div>
+          {accountsOn && <div className="mt-8 max-w-[34rem] border-t-2 border-brand pt-5 max-lg:hidden"><PortalNote url={s.portalUrl} /></div>}
         </div>
         <div>
           {children}
-          <ClerkFailed><p role="alert" className="rounded-2xl bg-white p-6">The login form didn't load. Refresh the page, or call us at <a href={`tel:${s.phone}`} className="link">{s.phone}</a>.</p></ClerkFailed>
+          {accountsOn && <ClerkFailed><p role="alert" className="rounded-2xl bg-white p-6">The login form didn't load. Refresh the page, or call us at <a href={`tel:${s.phone}`} className="link">{s.phone}</a>.</p></ClerkFailed>}
         </div>
-        <div className="border-t-2 border-brand pt-5 lg:hidden"><PortalNote url={s.portalUrl} /></div>
+        {accountsOn && <div className="border-t-2 border-brand pt-5 lg:hidden"><PortalNote url={s.portalUrl} /></div>}
       </div>
     </section>
   );

@@ -1,12 +1,15 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Button } from "@/components/ui";
+import { accountsOn } from "@/lib/accounts";
 import { getSettings } from "@/lib/content";
 import { page } from "@/lib/seo";
 
 export const metadata = page("/student", "Your account", "Your YourPlace account.", { robots: { index: false } });
 
 export default async function Student() {
+  if (!accountsOn) redirect("/student/login");
   await auth.protect();
   const [user, s] = await Promise.all([currentUser(), getSettings()]);
   return (

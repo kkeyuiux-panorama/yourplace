@@ -10,3 +10,4 @@ content/sanity-seed.ndjson
 # Kept on this computer: internal launch notes and review screenshots
 docs/site-feedback.md
 docs/review
+.vercel

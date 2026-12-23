@@ -1,6 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
+import { accountsOn } from "@/lib/accounts";
 
-export default clerkMiddleware();
+export default accountsOn ? clerkMiddleware() : () => NextResponse.next();
 
 export const config = {
   matcher: [

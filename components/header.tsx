@@ -3,7 +3,7 @@ import { useAuth, UserButton } from "@clerk/nextjs";
 import { Morph } from "cube-motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Logo } from "./logo";
 
 type Item = { label: string; href: string; note?: string };
@@ -12,11 +12,17 @@ const Chevron = () => <svg viewBox="0 0 12 12" className="h-3 w-3 transition-tra
 
 const Bars = ({ d }: { d: string }) => <svg viewBox="0 0 20 20" className="block h-5 w-5" aria-hidden><path d={d} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>;
 
+type Show = (student: Item, signedIn: boolean) => ReactNode;
+const visitor: Item = { label: "Log in", href: "/student/login" };
+/* Kept apart because Clerk's hooks only work when accounts are switched on. */
+function Account({ show }: { show: Show }) {
+  const { isSignedIn } = useAuth();
+  return isSignedIn ? show({ label: "My account", href: "/student" }, true) : show(visitor, false);
+}
+
 /** Two paths, always visible: new families get the orange trial button, returning students get My account in the top bar.
     Only the white bar sticks: `contents` lets it, while the dark bar scrolls away. */
-export function Header({ groups, links, more, phone }: { groups: Group[]; links: Item[]; more: Item[]; phone: string }) {
-  const { isSignedIn } = useAuth();
-  const student = isSignedIn ? { label: "My account", href: "/student" } : { label: "Log in", href: "/student/login" };
+export function Header({ groups, links, more, phone, accounts }: { groups: Group[]; links: Item[]; more: Item[]; phone: string; accounts: boolean }) {
   const root = useRef<HTMLElement>(null);
   const icon = useRef<HTMLSpanElement>(null);
   const path = usePathname();
@@ -40,6 +46,8 @@ export function Header({ groups, links, more, phone }: { groups: Group[]; links:
   const toggle = (id: string) => setMenu(open === id ? null : { id, path });
   const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? ("page" as const) : undefined);
   const close = () => setMenu(null);
+  const student = (show: Show) => (accounts ? <Account show={show} /> : show(visitor, false));
+  const entry = (i: Item) => <li key={i.href}><Link href={i.href} onClick={close} className="flex min-h-11 items-center py-2 font-semibold">{i.label}</Link></li>;
   const top = "block rounded-full px-4 py-2 font-semibold hover:bg-soft aria-[current=page]:bg-warm";
 
   return (
@@ -52,8 +60,12 @@ export function Header({ groups, links, more, phone }: { groups: Group[]; links:
           </a>
           <nav aria-label="Current students" className="flex shrink-0 items-center gap-4 sm:gap-5">
             <Link href="/lessons" aria-current={current("/lessons")} className="flex min-h-11 items-center underline-offset-4 hover:underline">Mini-lessons</Link>
-            <Link href={student.href} aria-current={current(student.href)} className="flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">{student.label}</Link>
-            {isSignedIn && <UserButton />}
+            {student((i, signedIn) => (
+              <>
+                <Link href={i.href} aria-current={current(i.href)} className="flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">{i.label}</Link>
+                {signedIn && <UserButton />}
+              </>
+            ))}
           </nav>
         </div>
       </div>
@@ -98,7 +110,7 @@ export function Header({ groups, links, more, phone }: { groups: Group[]; links:
               <ul className="grid gap-x-4 pb-3 xs:grid-cols-2">{g.items.map((i) => <li key={i.href}><Link href={i.href} onClick={close} className="flex min-h-11 items-center py-2">{i.label}</Link></li>)}</ul>
             </details>
           ))}
-          <ul className="grid gap-x-4 pt-3 xs:grid-cols-2">{[student, ...more].map((i) => <li key={i.href}><Link href={i.href} onClick={close} className="flex min-h-11 items-center py-2 font-semibold">{i.label}</Link></li>)}</ul>
+          <ul className="grid gap-x-4 pt-3 xs:grid-cols-2">{student(entry)}{more.map(entry)}</ul>
         </div>
       </nav>
       </div>

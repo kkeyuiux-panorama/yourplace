@@ -34,6 +34,11 @@ const config: NextConfig = {
   },
   redirects: async () => redirects,
   headers: async () => [{
+    // The vercel.app address is a copy. Search engines should only list the school's own domain.
+    source: "/:path*",
+    has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+    headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+  }, {
     source: "/:path*",
     headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
