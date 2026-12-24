@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { byName, TrialSection } from "@/components/sections";
+import { byName, TrialSection, trialWords } from "@/components/sections";
 import { Pin, Status } from "@/components/teacher";
 import { Button, DraftNote, Fold, JsonLd } from "@/components/ui";
 import { getAreas, getInstruments, getTeachers } from "@/lib/content";
@@ -52,9 +52,7 @@ export default async function TeacherPage({ params }: Props) {
           {!t.credentialsVerified && <DraftNote>Training details come from {first}'s current profile. Tick "verified" in the CMS once checked.</DraftNote>}
         </aside>
       </div>
-      {!full && <TrialSection city={t.city} teacher={{ name: t.name, instruments: taught }} instrument={main} area={local.length === 1 ? local[0].slug : undefined}
-        title={waitlist ? `Join ${first}'s waitlist` : `Try a free lesson with ${first}`}
-        text={waitlist ? `${first} has a waitlist right now. Send your details and we'll tell you when a spot opens, or suggest someone similar who can start sooner.` : `Tell us where you live and when suits you. We'll check ${first}'s schedule and set up your first lesson.`} />}
+      {!full && <TrialSection city={t.city} teacher={t} instrument={main} area={local.length === 1 ? local[0].slug : undefined} {...trialWords(t)} />}
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", name: t.name, jobTitle: "Music teacher", description: t.shortBio, url: `${siteUrl}/teachers/${t.slug}`, worksFor: { "@id": `${siteUrl}/#school` } }} />
     </>
   );

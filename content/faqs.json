@@ -55,8 +55,8 @@
     "question": "Can teachers teach multiple instruments?",
     "answer": "Yes. Each teacher’s profile shows the instruments they teach. You can explore our teachers and the instruments they offer in the teacher directory.",
     "link": {
-      "label": "Browse teachers",
-      "href": "/teachers"
+      "label": "See teachers who play several",
+      "href": "/teachers?instrument=multiple"
     }
   },
   {
@@ -138,7 +138,10 @@
     "category": "Teachers",
     "question": "Can I request lessons with multiple instruments or teachers?",
     "answer": "Yes, you can request lessons for multiple instruments or teachers.",
-    "link": null
+    "link": {
+      "label": "See teachers who play several",
+      "href": "/teachers?instrument=multiple"
+    }
   },
   {
     "category": "Teachers",

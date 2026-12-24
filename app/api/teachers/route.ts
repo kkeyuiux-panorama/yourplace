@@ -3,7 +3,7 @@ import { directoryQuery, queryTeachers, toPublicTeacher } from "@/lib/directory"
 import { getTeachers } from "@/lib/content";
 
 export async function GET(req: NextRequest) {
-  const parsed = directoryQuery.safeParse(Object.fromEntries(req.nextUrl.searchParams));
+  const parsed = directoryQuery.safeParse({ ...Object.fromEntries(req.nextUrl.searchParams), instrument: req.nextUrl.searchParams.getAll("instrument") });
   if (!parsed.success)
     return NextResponse.json(
       { error: "Invalid query", details: parsed.error.issues.map((i) => ({ field: String(i.path[0]), message: i.message })) },

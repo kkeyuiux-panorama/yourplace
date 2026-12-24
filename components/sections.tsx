@@ -1,8 +1,8 @@
 import { titleCase } from "@/lib/title-case";
 import Link from "next/link";
 import { getAreas, getCities, getInstruments, getPricing, getSettings, getTestimonials } from "@/lib/content";
-import { baseInstrument, isLevel } from "@/lib/directory";
-import type { Faq, Testimonial } from "@/lib/types";
+import { isLevel, isPlayable, MULTIPLE, multipleName, picked, splitInstruments, teaches } from "@/lib/match";
+import type { Faq, Teacher, Testimonial } from "@/lib/types";
 import { InstrumentArt } from "./instrument-art";
 import { NoteValue, Stave, Sticker } from "./music";
 import { EnquiryForm, type Field } from "./enquiry-form";
@@ -15,27 +15,35 @@ const privacy = "We only use these details to reply to you and set up lessons.";
 /** Goes beside every "no hidden charges" line. */
 export const travelFee = "A few areas further out have a travel fee. We'll tell you before you book.";
 
-export async function TrialForm({ city = "victoria", cityName, area, instrument, teacher, interest }: { city?: string; cityName?: string; area?: string; instrument?: string; teacher?: { name: string; instruments?: string[] }; interest?: boolean }) {
+export async function TrialForm({ city = "victoria", cityName, area, instrument, teacher, interest }: { city?: string; cityName?: string; area?: string; instrument?: string; teacher?: Pick<Teacher, "name" | "instruments" | "areas" | "formats">; interest?: boolean }) {
   const [areas, all, settings, cities] = await Promise.all([getAreas(), getInstruments(), getSettings(), getCities()]);
   const instruments = all.filter((i) => !isLevel(i.slug));
   const local = areas.filter((a) => a.city === city);
-  const instrumentName = instruments.find((i) => instrument && i.slug === baseInstrument(instrument))?.name;
+  const chosen = splitInstruments(instrument);
+  const instrumentName = chosen[0] === MULTIPLE ? multipleName : instruments.find((i) => i.slug === chosen[0])?.name;
+  const choices = instruments.map((i) => ({ value: i.name, label: i.name, slug: i.slug }));
+  // A visitor can ask for a teacher who doesn't come to their area. We say so, and still take the request.
+  const first = teacher?.name.split(" ")[0];
+  const away = teacher?.areas.length && teacher.formats.includes("in-home")
+    ? Object.fromEntries(local.filter((a) => !teacher.areas.includes(a.slug)).map((a) => [a.name, `${first} doesn't usually visit ${a.sentenceName}. Send this anyway, and we'll suggest someone who can.`])) : undefined;
   const areaName = local.find((a) => a.slug === area)?.name;
   const fields: Field[] = [
     { name: "name", label: "Your name", required: true, missing: "Enter your name", half: true, autoComplete: "name" },
     { name: "email", label: "Email", type: "email", required: true, missing: "Enter your email address, so we can reply", half: true, autoComplete: "email" },
     { name: "student", label: "Who are lessons for?", type: "select", required: true, missing: "Choose who the lessons are for", half: true, options: [
       { value: "child", label: "A child" }, { value: "teen", label: "A teen" }, { value: "adult", label: "An adult" }, { value: "several", label: "More than one person" }] },
-    { name: "instrument", label: "Instrument", type: "select", required: true, missing: "Choose an instrument, or “Not sure yet”", half: true, defaultValue: instrumentName, remember: { key: "instrument", only: teacher?.instruments }, options: [...instruments.map((i) => ({ value: i.name, label: i.name, slug: i.slug })), { value: "Not sure yet", label: "Not sure yet" }] },
+    { name: "instrument", label: "Instrument", type: "select", required: true, missing: "Choose an instrument, or “Not sure yet”", half: true, defaultValue: instrumentName, remember: "instrument", options: [...choices, { value: multipleName, label: multipleName, slug: MULTIPLE }, { value: "Not sure yet", label: "Not sure yet" }] },
+    { name: "instruments", label: "Which instruments? (optional)", type: "checks", when: { name: "instrument", is: multipleName }, remember: "instruments", options: choices.filter((c) => isPlayable(c.slug)), start: instruments.filter((i) => picked(chosen).includes(i.slug)).map((i) => i.name) },
+    { name: "wants", label: "Who wants to learn what?", hint: "For example, a child on piano and an adult on guitar. No names needed.", when: { name: "student", is: "several" } },
     local.length
-      ? { name: "area", label: "Neighbourhood", type: "select", required: true, missing: "Choose your neighbourhood, or “Somewhere else”", defaultValue: areaName, remember: { key: "area" }, options: [...local.map((a) => ({ value: a.name, label: a.name, slug: a.slug })), { value: "Online lessons", label: "I'd like online lessons" }, { value: "Somewhere else", label: "Somewhere else" }] }
+      ? { name: "area", label: "Neighbourhood", type: "select", required: true, missing: "Choose your neighbourhood, or “Somewhere else”", defaultValue: areaName, remember: "area", notes: away, options: [...local.map((a) => ({ value: a.name, label: a.name, slug: a.slug })), { value: "Online lessons", label: "I'd like online lessons" }, { value: "Somewhere else", label: "Somewhere else" }] }
       : { name: "area", label: `Where in ${cityName} are you?`, required: true, missing: "Tell us where you live" },
     { name: "phone", label: "Phone", type: "tel", half: true, extra: true, autoComplete: "tel" },
     ...(interest ? [] : [{ name: "times", label: "Days and times that usually work", half: true, extra: true } as Field]),
     { name: "message", label: "Anything else we should know?", type: "textarea", extra: true },
   ];
   return (
-    <EnquiryForm kind="trial" fields={fields} privacy={privacy} phone={settings.phone} submit={interest ? `Tell me when ${cityName} starts` : "Request a free trial"}
+    <EnquiryForm kind="trial" limits={teacher && { instruments: teaches(teacher), areas: teacher.areas }} fields={fields} privacy={privacy} phone={settings.phone} submit={interest ? `Tell me when ${cityName} starts` : "Request a free trial"}
       hidden={{ city: cities.find((c) => c.slug === city)?.name ?? "", ...(teacher && { teacher: teacher.name }), ...(interest && { format: `${cityName} interest list` }) }}
       sent={interest
         ? { title: "Thanks, you're on the list", text: `We'll email you when we have a teacher near you in ${cityName}.` }
@@ -49,6 +57,14 @@ export async function TrialForm({ city = "victoria", cityName, area, instrument,
           after: `Want to talk sooner? Call ${settings.phone.replaceAll("-", "\u2011")}, ${settings.hours.days}, ${settings.hours.label}.`,
         }} />
   );
+}
+
+/** The heading and sentence above a teacher's own trial form. Honest about a waitlist or a full schedule. */
+export function trialWords(t: Pick<Teacher, "name" | "status">) {
+  const first = t.name.split(" ")[0];
+  if (t.status === "full") return { title: `Find someone like ${first}`, text: `${first} isn't taking new students right now. Tell us what you need and we'll suggest someone similar.` };
+  if (t.status === "waitlist") return { title: `Join ${first}'s waitlist`, text: `${first} has a waitlist right now. Send your details and we'll tell you when a spot opens, or suggest someone similar who can start sooner.` };
+  return { title: `Try a free lesson with ${first}`, text: `Tell us where you live and when suits you. We'll check ${first}'s schedule and set up your first lesson.` };
 }
 
 export async function ContactForm() {

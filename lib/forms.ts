@@ -11,6 +11,10 @@ export const formSchemas = {
     name, email, phone,
     student: z.enum(["child", "teen", "adult", "several"], { error: "Choose who the lessons are for" }),
     instrument: line(60).min(1, "Choose an instrument"),
+    /** Only when "Multiple instruments" is chosen. */
+    instruments: z.array(line(60).min(1)).max(12, "Choose 12 instruments or fewer").optional().default([]),
+    /** Only when lessons are for more than one person. */
+    wants: optional(500),
     area: line(80).min(1, "Tell us where you live"),
     city: optional(60), format: optional(40), times: optional(300), teacher: optional(80), message: optional(1500),
   }),

@@ -26,6 +26,18 @@ describe("form submissions", () => {
     const sent = mail.mock.calls[0][1].body;
     for (const v of ["Victoria", "Langford", "Piano"]) expect(sent).toContain(v);
   });
+  it("lists every instrument and who wants what", async () => {
+    expect((await send({ ...good, student: "several", instrument: "Multiple instruments", instruments: ["Piano", "Guitar"], wants: "A child on piano, an adult on guitar" })).status).toBe(200);
+    const { text } = JSON.parse(mail.mock.calls[0][1].body);
+    expect(text).toContain("Instruments they chose: Piano, Guitar");
+    expect(text).toContain("Who wants to learn what: A child on piano, an adult on guitar");
+  });
+  it("leaves the instrument list out when there isn't one, and refuses a bad one", async () => {
+    await send(good);
+    expect(JSON.parse(mail.mock.calls[0][1].body).text).not.toContain("Instruments they chose");
+    expect((await send({ ...good, instruments: "Piano" })).status).toBe(422);
+    expect((await send({ ...good, instruments: Array(13).fill("Piano") })).status).toBe(422);
+  });
   it("explains invalid fields", async () => {
     const res = await send({ ...good, email: "nope", student: "" });
     expect(res.status).toBe(422);

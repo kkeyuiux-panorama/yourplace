@@ -31,7 +31,9 @@ export default async function Lessons({ searchParams }: { searchParams: Promise<
         <div className="mt-8 flex items-center gap-5"><h2 className="text-h3" aria-live="polite">{list.length} {list.length === 1 ? "Mini-Lesson" : "Mini-Lessons"}</h2>{(q || instrument || level) && <Link href="/lessons" scroll={false} className="link text-small">Reset filters</Link>}</div>
         {list.length ? (
           <ul className="mt-6 grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {list.map((l) => (
+            {list.flatMap((l, at) => [
+              // On phones the list is long, so the offer also appears part of the way down.
+              ...(at === 5 ? [<li key="trial" className="rounded-2xl bg-brand p-6 md:hidden"><h3 className="text-h3">Want Someone There to Help?</h3><p className="mt-2 mb-5">The first lesson with a teacher is free.</p><Button href="/free-trial">Book a free trial</Button></li>] : []),
               <li key={l.slug} id={l.slug} className="rounded-2xl border border-line border-t-4 border-t-brand bg-white p-6">
                 <p className="text-small font-semibold text-water">{names.get(l.instrument)}</p>
                 <h3 className="mt-1 text-h3">{titleCase(l.title)}</h3>
@@ -50,8 +52,8 @@ export default async function Lessons({ searchParams }: { searchParams: Promise<
                     <div className="mt-3 space-y-3 text-small">{l.notes.map((n) => <p key={n}>{n}</p>)}{l.tab && <pre tabIndex={0} aria-label="Ukulele tab" className="overflow-x-auto rounded-lg bg-soft p-4 font-mono text-label">{l.tab}</pre>}</div>
                   </details>
                 )}
-              </li>
-            ))}
+              </li>,
+            ])}
           </ul>
         ) : <div className="mt-6 rounded-2xl bg-soft p-8"><h3 className="text-h3">No Mini-Lessons Match</h3><p className="mt-2">Try another word, or clear the filters.</p></div>}
       </div>

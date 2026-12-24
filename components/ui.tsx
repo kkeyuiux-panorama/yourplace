@@ -5,18 +5,7 @@ import type { ReactNode } from "react";
 import { showDrafts } from "@/lib/content";
 import { Stave } from "./music";
 
-const looks = {
-  primary: "press rounded-full bg-action px-6 text-on-action hover:bg-action-hover",
-  /* Secondary actions stay quiet so the primary one leads. Takes the text color of its section. */
-  quiet: "underline decoration-2 underline-offset-4 hover:decoration-4",
-};
-export function Button({ href, look = "primary", children }: { href: string; look?: keyof typeof looks; children: ReactNode }) {
-  return (
-    <Link href={href} className={`inline-flex min-h-12 items-center justify-center py-2 text-center font-display text-small font-semibold ${looks[look]}`}>
-      {children}
-    </Link>
-  );
-}
+export { Button } from "./ui-button";
 
 const tones = { brand: "bg-brand", warm: "bg-warm" };
 /** The top of every page: one promise, one sentence, one main action. Keep it that short. */

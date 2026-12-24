@@ -12,19 +12,3 @@ export function Play({ children, className }: { children: ReactNode; className?:
   }, []);
   return <span ref={ref} className={className} aria-hidden>{children}</span>;
 }
-
-/** Links that share a data-spot light up together, so the map and its list point at each other. */
-export function Pair({ children, className }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const root = ref.current!;
-    const light = (e: Event) => {
-      const spot = e.type === "pointerleave" || e.type === "focusout" ? null : (e.target as Element).closest("[data-spot]")?.getAttribute("data-spot");
-      for (const el of root.querySelectorAll("[data-spot]")) el.toggleAttribute("data-on", el.getAttribute("data-spot") === spot);
-    };
-    const events = ["pointerover", "pointerleave", "focusin", "focusout"];
-    for (const n of events) root.addEventListener(n, light);
-    return () => { for (const n of events) root.removeEventListener(n, light); };
-  }, []);
-  return <div ref={ref} className={className}>{children}</div>;
-}

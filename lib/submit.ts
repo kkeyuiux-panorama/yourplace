@@ -4,6 +4,7 @@ import { formSchemas, formTitles, type FormKind } from "./forms";
 import { allowRequest } from "./rate-limit";
 import { getSettings } from "./content";
 
+const labels: Record<string, string> = { instruments: "Instruments they chose", wants: "Who wants to learn what" };
 const reply = (status: number, body: object) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function handleSubmission(kind: FormKind, req: NextRequest) {
@@ -47,7 +48,7 @@ export async function handleSubmission(kind: FormKind, req: NextRequest) {
     console.error("Form email is not configured");
     return reply(503, { ok: false, message: failed });
   }
-  const data = parsed.data as Record<string, string>;
+  const data = parsed.data as Record<string, string | string[]> & { name: string; email: string };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -55,7 +56,7 @@ export async function handleSubmission(kind: FormKind, req: NextRequest) {
       body: JSON.stringify({
         from, to: [to], reply_to: data.email,
         subject: `${formTitles[kind]}: ${data.name.replace(/[\r\n]+/g, " ")}`,
-        text: Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)}: ${v}`).join("\n\n"),
+        text: Object.entries(data).filter(([, v]) => v.length).map(([k, v]) => `${labels[k] ?? `${k[0].toUpperCase()}${k.slice(1)}`}: ${Array.isArray(v) ? v.join(", ") : v}`).join("\n\n"),
       }),
       signal: AbortSignal.timeout(8000),
     });

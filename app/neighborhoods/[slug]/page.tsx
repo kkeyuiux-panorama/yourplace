@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AreaMap } from "@/components/map";
+import { AreaFinder } from "@/components/area-finder";
+import { AreaMap, onMap } from "@/components/map";
 import { byName, Families, FaqList, money, PriceTable, travelFee, TrialSection } from "@/components/sections";
-import { TeacherCard } from "@/components/teacher";
+import { forCard } from "@/components/teacher";
 import { Button, Fold, JsonLd } from "@/components/ui";
 import { getAreas, getCities, getFaqs, getInstruments, getPricing, getTeachers } from "@/lib/content";
-import { compareTeachers, FORMATS, isLevel, noRoom, people, roomIn, teaches } from "@/lib/directory";
+import { answer, compareTeachers, FORMATS, isLevel, MULTIPLE, multipleName, playsSeveral, roomIn, teaches } from "@/lib/directory";
 import type { LessonFormat } from "@/lib/types";
 import { page, siteUrl } from "@/lib/seo";
 
@@ -43,12 +44,12 @@ export default async function AreaPage({ params }: Props) {
   const names = byName(instruments);
   const taught = instruments.filter((i) => !isLevel(i.slug)).map((i) => ({ ...i, n: teachers.filter((t) => teaches(t).includes(i.slug)).length })).filter((i) => i.n);
   const homeVisits = teachers.filter((t) => t.formats.includes("in-home"));
-  const open = teachers.filter((t) => t.status !== "full");
+  const open = teachers.some((t) => t.status !== "full");
+  const several = teachers.filter(playsSeveral).length;
   const crumbs = [{ label: city.name, href: `/cities/${city.slug}` }];
   const n = homeVisits.length;
   // Everything below comes from the directory, so each page says something true about its own neighbourhood.
   const room = roomIn(teachers);
-  const openings = `${people(room.total)}. ${[room.room ? `${room.room} ${room.room === 1 ? "has" : "have"} room` : noRoom, room.ask && `${room.ask} to ask about`, room.waitlist && `${room.waitlist} with a waitlist`, room.full && `${room.full} full`].filter(Boolean).join(", ")}.`;
   const nearby = areas.filter((a) => a.slug !== area.slug && a.city === area.city).map((a) => ({ ...a, shared: teachers.filter((t) => t.areas.includes(a.slug)).length })).filter((a) => a.shared).sort((a, b) => b.shared - a.shared).slice(0, 3);
 
   return (
@@ -60,7 +61,7 @@ export default async function AreaPage({ params }: Props) {
 
       <section className="border-b border-line">
         <dl className="wrap grid gap-x-12 gap-y-6 py-10 sm:grid-cols-2 lg:grid-cols-4 [&_dd]:mt-1 [&_dt]:font-display [&_dt]:font-bold">
-          <div><dt>Availability</dt><dd>{n ? openings : "Ask us who could travel to you"}</dd></div>
+          <div><dt>Availability</dt><dd>{n ? answer(teachers, { area: area.sentenceName, region: city.region }) : "Ask us who could travel to you"}</dd></div>
           <div><dt>Lesson formats</dt><dd>{(Object.keys(FORMATS) as LessonFormat[]).filter((f) => teachers.some((t) => t.formats.includes(f))).map((f) => FORMATS[f]).join(", ") || "Online"}</dd></div>
           <div><dt>Price</dt><dd>From {money(pricing.rows[0].off)} for {pricing.rows[0].minutes} minutes{area.travelNote && <>. {area.travelNote}</>}</dd></div>
           {nearby.length > 0 && <div><dt>These teachers also visit</dt><dd>{nearby.map((a, i) => <span key={a.slug}>{i > 0 && ", "}<Link href={`/neighborhoods/${a.slug}`} className="link">{a.sentenceName}</Link></span>)}</dd></div>}
@@ -68,12 +69,11 @@ export default async function AreaPage({ params }: Props) {
         {area.intro && <p className="wrap max-w-2xl pb-10 text-lead">{area.intro}</p>}
       </section>
 
-      {open.length > 0 && (
+      {open && (
         <section id="teachers" className="section">
           <div className="wrap">
-            <h2>Teachers in {area.sentenceName}</h2>
-            <ul className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">{open.slice(0, 6).map((t) => <li key={t.slug}><TeacherCard teacher={t} instruments={names} areas={byName(areas)} /></li>)}</ul>
-            {open.length > 6 && <p className="mt-8"><Link href={`/teachers?area=${area.slug}`} className="link">See all {teachers.length} teachers in {area.sentenceName}</Link></p>}
+            <h2 className="mb-6">Teachers in {area.sentenceName}</h2>
+            <AreaFinder fixed={area.slug} limit={6} teachers={teachers.map(forCard)} instruments={instruments.filter((i) => !isLevel(i.slug)).map(({ slug, name }) => ({ slug, name }))} areas={onMap(areas, teachers)} region={city.region} />
           </div>
         </section>
       )}
@@ -82,7 +82,7 @@ export default async function AreaPage({ params }: Props) {
         <section className="bg-warm section">
           <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
             <div><h2>What You Can Learn Here</h2><p className="mt-4 text-lead">Most of our teachers play more than one instrument, so siblings can often share a visit.</p></div>
-            <ul className="flex flex-wrap content-start gap-2">{taught.map((i) => <li key={i.slug}><Link href={`/teachers?area=${area.slug}&instrument=${i.slug}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-brand">{i.name}<span className="text-muted tabular-nums">{i.n}<span className="sr-only"> teachers</span></span></Link></li>)}</ul>
+            <ul className="flex flex-wrap content-start gap-2">{taught.map((i) => <li key={i.slug}><Link href={`/teachers?area=${area.slug}&instrument=${i.slug}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-brand">{i.name}<span className="text-muted tabular-nums">{i.n}<span className="sr-only"> teachers</span></span></Link></li>)}{several > 0 && <li><Link href={`/teachers?area=${area.slug}&instrument=${MULTIPLE}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-brand">{multipleName}<span className="text-muted tabular-nums">{several}<span className="sr-only"> {several === 1 ? "teacher" : "teachers"}</span></span></Link></li>}</ul>
           </div>
         </section>
       )}

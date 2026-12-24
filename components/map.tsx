@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { FRAME, kelownaShapes, victoriaShapes } from "@/lib/map-shapes";
-import { roomIn, roomWords } from "@/lib/directory";
 import type { Area, Teacher } from "@/lib/types";
 import { Pin } from "./teacher";
 
@@ -22,45 +21,9 @@ function PinLayer({ pins, box }: { pins: PinSpot[]; box: Box }) {
   ));
 }
 
-/** The neighbourhoods a teacher travels to today, in the school's order. The map and its list share this, so numbers and names always match. */
+/** The neighbourhoods a teacher goes to today, in the school's order. */
 export const onMap = (areas: Area[], teachers: Teacher[]) =>
-  areas.map((area) => ({ area, room: roomIn(teachers.filter((t) => t.areas.includes(area.slug))) })).filter((a) => a.room.total && victoriaShapes[a.area.slug]);
-type Spot = ReturnType<typeof onMap>[number];
-
-/* Full names don't fit inside the smaller regions at a readable size, so each region carries a number and the list carries the name. */
-export function VictoriaMap({ spots }: { spots: Spot[] }) {
-  return (
-    <svg viewBox={`${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`} className="block h-auto w-full" role="group" aria-label="Map of the neighbourhoods our teachers travel to in Greater Victoria">
-      {spots.map(({ area: a, room }, i) => {
-        const { points, at } = victoriaShapes[a.slug];
-        return (
-          <Link key={a.slug} href={`/neighborhoods/${a.slug}`} data-spot={i} aria-label={`${a.name}: ${roomWords(room)}`}>
-            <title>{a.name}</title>
-            <polygon points={points} className="map-area" data-room={room.room > 0} />
-            <text className="map-label" fontSize="40" x={at[0]} y={at[1] + 14} aria-hidden>{i + 1}</text>
-          </Link>
-        );
-      })}
-    </svg>
-  );
-}
-
-/** Yellow means the same on the map and in the list. The words say it too. */
-export const MapKey = () => <p className="flex items-center gap-2 text-small"><span className="h-4 w-4 rounded-full border-2 border-current bg-brand" aria-hidden />Yellow areas have a teacher with room now</p>;
-
-/** The same neighbourhoods as text, with how many teachers have room. */
-export const MapList = ({ spots, className = "" }: { spots: Spot[]; className?: string }) => (
-  <ol className={className}>
-    {spots.map(({ area: a, room }, i) => (
-      <li key={a.slug} className="border-t border-current/30">
-        <Link href={`/neighborhoods/${a.slug}`} data-spot={i} className="group grid min-h-12 grid-cols-[2rem_1fr] items-center gap-3 py-2">
-          <span className={`flex h-8 w-8 items-center justify-center rounded-full font-display text-small font-bold text-body transition-colors group-data-on:bg-white ${room.room ? "bg-brand" : "bg-warm"}`} aria-hidden>{i + 1}</span>
-          <span className="flex flex-wrap items-baseline justify-between gap-x-4"><span className="font-semibold group-data-on:underline">{a.name}</span><span className="text-small">{roomWords(room)}</span></span>
-        </Link>
-      </li>
-    ))}
-  </ol>
-);
+  areas.filter((a) => victoriaShapes[a.slug] && teachers.some((t) => t.areas.includes(a.slug))).map(({ slug, name, sentenceName }) => ({ slug, name, sentenceName }));
 
 /** Close-up of one neighbourhood with the teachers who travel there, in the style of the YourPlace ads. */
 export function AreaMap({ area, teachers, instruments }: { area: Area; teachers: Teacher[]; instruments: Map<string, string> }) {

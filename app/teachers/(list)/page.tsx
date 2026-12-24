@@ -2,10 +2,10 @@ import { titleCase } from "@/lib/title-case";
 import Link from "next/link";
 import { DirectoryFilters } from "@/components/directory-filters";
 import { byName } from "@/components/sections";
-import { Pin, TeacherCard } from "@/components/teacher";
+import { PinTrio, TeacherCard } from "@/components/teacher";
 import { Button, Fold } from "@/components/ui";
 import { getAreas, getCities, getInstruments, getTeachers } from "@/lib/content";
-import { AVAILABILITY, baseInstrument, directoryQuery, FORMATS, isLevel, noRoom, people, queryTeachers, roomIn, teaches, type DirectoryQuery } from "@/lib/directory";
+import { answer, AVAILABILITY, directoryQuery, FORMATS, instrumentPhrase, isLevel, isPlayable, leaveOut, MULTIPLE, multipleName, people, picked, playsSeveral, queryTeachers, roomIn, search, suits, teaches, tidyInstruments, type DirectoryQuery } from "@/lib/directory";
 import { page } from "@/lib/seo";
 import type { Availability, LessonFormat } from "@/lib/types";
 
@@ -20,11 +20,9 @@ export default async function Teachers({ searchParams }: { searchParams: Promise
   // Each value is checked on its own, so one bad value in a shared link doesn't lose the rest.
   const query: DirectoryQuery = {};
   for (const key of [...KEYS, "page"] as const) {
-    const r = directoryQuery.shape[key].safeParse(Array.isArray(raw[key]) ? raw[key][0] : raw[key]);
+    const r = directoryQuery.shape[key].safeParse(Array.isArray(raw[key]) && key !== "instrument" ? raw[key][0] : raw[key]);
     if (r.success && r.data !== undefined) Object.assign(query, { [key]: r.data });
   }
-  // Old links to "Foundational piano" land on Piano, where those teachers now are.
-  if (query.instrument) query.instrument = baseInstrument(query.instrument);
   const [teachers, instruments, areas, allCities] = await Promise.all([getTeachers(), getInstruments(), getAreas(), getCities()]);
   // Changing city drops a neighbourhood that isn't in it.
   if (query.city && query.area && areas.find((a) => a.slug === query.area)?.city !== query.city) delete query.area;
@@ -32,29 +30,31 @@ export default async function Teachers({ searchParams }: { searchParams: Promise
   const cities = allCities.filter((c) => teachers.some((t) => t.city === c.slug));
   const iNames = byName(instruments), aNames = byName(areas), cNames = byName(allCities);
   const { teachers: results, total, page: current, pages } = queryTeachers(teachers, query);
-  const { room } = roomIn(queryTeachers(teachers, { ...query, page: 1, pageSize: teachers.length }).teachers);
+  const everyone = queryTeachers(teachers, { ...query, page: 1, pageSize: teachers.length }).teachers;
+  const { room } = roomIn(everyone);
+  const list = query.instrument ?? [], several = list.includes(MULTIPLE);
+  const area = areas.find((a) => a.slug === query.area);
+  const fewer = total ? [] : leaveOut(queryTeachers(teachers, { ...query, instrument: undefined, page: 1, pageSize: teachers.length }).teachers, list);
 
-  const href = (change: Partial<Record<keyof DirectoryQuery, string | undefined>>) => {
-    const p = new URLSearchParams();
-    for (const [k, v] of Object.entries({ ...query, page: undefined, ...change })) if (v !== undefined && v !== "") p.set(k, String(v));
-    return `/teachers${p.size ? `?${p}` : ""}`;
-  };
-  const label = (k: (typeof KEYS)[number]) => {
+  const href = (change: Partial<Record<keyof DirectoryQuery, string | string[] | undefined>>) => `/teachers${search({ ...query, page: undefined, ...change })}`;
+  const label = (k: Exclude<(typeof KEYS)[number], "instrument">) => {
     const v = query[k]!;
-    return k === "city" ? cNames.get(v) ?? v : k === "instrument" ? iNames.get(v) ?? v : k === "area" ? aNames.get(v) ?? v : k === "availability" ? AVAILABILITY[v as Availability] : k === "format" ? FORMATS[v as LessonFormat] : `“${v}”`;
+    return k === "city" ? cNames.get(v) ?? v : k === "area" ? aNames.get(v) ?? v : k === "availability" ? AVAILABILITY[v as Availability] : k === "format" ? FORMATS[v as LessonFormat] : `“${v}”`;
   };
   // The choices made here travel with the visitor into the trial request.
-  const carry = new URLSearchParams(Object.entries({ city: query.city, area: query.area, instrument: query.instrument }).filter((e): e is [string, string] => !!e[1]));
-  const trial = `/free-trial${carry.size ? `?${carry}` : ""}`;
-  const chips = KEYS.filter((k) => query[k]);
+  const trial = `/free-trial${search({ city: query.city, area: query.area, instrument: list })}`;
+  const chips = KEYS.flatMap((k) => k !== "instrument" ? (query[k] ? [{ id: k as string, label: label(k), to: href({ [k]: undefined }) }] : [])
+    : list.map((i) => ({ id: i, label: i === MULTIPLE ? multipleName : iNames.get(i) ?? i, to: href({ instrument: i === MULTIPLE ? undefined : tidyInstruments(list.filter((x) => x !== i)) }) })));
+
+  const taught = instruments.filter((i) => !isLevel(i.slug) && teachers.some((t) => teaches(t).includes(i.slug))).map((i) => ({ value: i.slug, label: i.name }));
 
   return (
     <>
       <Fold tone="warm" compact title="Find a teacher who comes to you" lede="Choose your instrument and neighbourhood. Then try a first lesson for free."
-        art={<div className="hidden items-end justify-center lg:flex" aria-hidden>{teachers.filter((t) => t.featured).slice(0, 3).map((t, i) => <Pin key={t.slug} teacher={t} className={["-mr-2 [--s:88px]", "mb-7 [--s:108px]", "-ml-2 [--s:88px]"][i]} sizes="260px" preload />)}</div>} />
+        art={<PinTrio teachers={teachers} />} />
       <div className="wrap py-8 sm:py-10">
-        <DirectoryFilters action="/teachers" main={2} remember q={query.q ?? ""} qLabel="Name, style or keyword" filters={[
-          { name: "instrument", label: "Instrument", any: "Any instrument", value: query.instrument ?? "", options: instruments.filter((i) => !isLevel(i.slug) && teachers.some((t) => teaches(t).includes(i.slug))).map((i) => ({ value: i.slug, label: i.name })) },
+        <DirectoryFilters action="/teachers" main={2} remember several={several ? { chosen: picked(list), options: taught.filter((i) => isPlayable(i.value) && teachers.some((t) => playsSeveral(t) && suits(t, [i.value]))) } : undefined} q={query.q ?? ""} qLabel="Name, style or keyword" filters={[
+          { name: "instrument", label: "Instrument", any: "Any instrument", value: list[0] ?? "", options: [...taught, { value: MULTIPLE, label: multipleName }] },
           { name: "area", label: "Neighbourhood", any: "Anywhere", value: query.area ?? "", options: areas.filter((a) => a.slug === query.area || ((!query.city || a.city === query.city) && teachers.some((t) => t.areas.includes(a.slug)))).map((a) => ({ value: a.slug, label: a.name })) },
           ...(cities.length > 1 ? [{ name: "city", label: "City", any: "Any city", value: query.city ?? "", options: cities.map((c) => ({ value: c.slug, label: c.name })) }] : []),
           { name: "availability", label: "Availability", any: "Any", value: query.availability ?? "", options: used(AVAILABILITY, (k) => teachers.some((t) => t.status === k)) },
@@ -62,23 +62,24 @@ export default async function Teachers({ searchParams }: { searchParams: Promise
         ]} />
 
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <h2 className="text-h3" aria-live="polite">{titleCase(people(total))}{total > 0 && <span className="font-sans text-copy font-normal tracking-normal">, {room ? `${room} With Room` : titleCase(noRoom)}</span>}</h2>
+          <h2 className="text-h3">{titleCase(people(total))}</h2>
           {chips.length > 0 && (
             <ul className="flex flex-wrap items-center gap-2" aria-label="Active filters">
-              {chips.map((k) => <li key={k}><Link href={href({ [k]: undefined })} scroll={false} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-small font-semibold hover:bg-warm"><span className="sr-only">Remove filter: </span>{label(k)}<span aria-hidden>×</span></Link></li>)}
+              {chips.map((k) => <li key={k.id}><Link href={k.to} scroll={false} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-small font-semibold hover:bg-warm"><span className="sr-only">Remove filter: </span>{k.label}<span aria-hidden>×</span></Link></li>)}
               <li><Link href="/teachers" scroll={false} className="link inline-flex min-h-11 items-center text-small">Reset filters</Link></li>
             </ul>
           )}
         </div>
 
-        {total > 0 && !room && <p className="mt-4 max-w-2xl">None of these teachers has a confirmed opening right now. <Link href={trial} className="link">Ask us to find someone</Link> and we'll check for you.</p>}
+        <p role="status" className="mt-3 max-w-2xl text-lead">{answer(everyone, { area: area?.sentenceName, region: "Greater Victoria", what: instrumentPhrase(list, iNames), several })}{total > 0 && !room && <> <Link href={trial} className="link">Ask us to find someone</Link> and we'll check for you.</>}</p>
 
         {results.length ? (
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">{results.map((t) => <li key={t.slug}><TeacherCard teacher={t} instruments={iNames} areas={aNames} /></li>)}</ul>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">{results.map((t) => <li key={t.slug}><TeacherCard teacher={t} instruments={iNames} areas={aNames} highlight={several ? picked(list) : []} /></li>)}</ul>
         ) : (
           <div className="mt-6 rounded-2xl bg-soft p-6 sm:p-10">
-            <h3 className="text-h3">No One Matches All of That</h3>
-            <p className="mt-3 max-w-xl">Remove a filter to see more teachers. Or tell us what you need: teachers sometimes travel further, and many lessons can happen online.</p>
+            <h3 className="text-h3">{fewer.length ? "No One Teacher Covers All of These" : "No One Matches All of That"}</h3>
+            <p className="mt-3 max-w-xl">{fewer.length ? "Leave one out, or ask us. We may be able to suggest more than one teacher." : "Remove a filter to see more teachers. Or tell us what you need: teachers sometimes travel further, and you can ask about online lessons."}</p>
+            {fewer.length > 0 && <ul className="mt-5 flex flex-wrap gap-2">{fewer.map((o) => <li key={o.slug}><Link href={href({ instrument: o.rest })} scroll={false} className="inline-flex min-h-11 items-center rounded-full border-2 border-body bg-white px-4 text-small font-semibold hover:bg-warm">Without {iNames.get(o.slug)?.toLowerCase()}: {people(o.n)}</Link></li>)}</ul>}
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               <Button href={trial}>Ask us to find someone</Button>
               {query.area && chips.length > 1 && <Button href={href({ area: undefined })} look="quiet">Search every neighbourhood</Button>}

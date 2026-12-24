@@ -72,13 +72,14 @@
   /* The gable from the logo: every photo sits inside "your place". */
   .house { clip-path: polygon(50% 0, 100% 11%, 100% 100%, 0 100%, 0 11%); }
   .pin-shape { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
-  /* A numbered spot, on the map and beside the same name in the list. */
+  /* How many teachers go there. */
   .map-label { font-family: var(--font-display); font-weight: 700; fill: var(--color-body); text-anchor: middle; pointer-events: none; }
   .map-area { fill: var(--color-warm); stroke: var(--color-water); stroke-width: 7; stroke-linejoin: round; transition: fill 150ms, translate 200ms; }
   .map-area[data-active="true"] { fill: var(--color-brand); }
   .map-area[data-room="true"] { fill: var(--color-brand); }
-  a[data-on] > .map-area { fill: #fff; translate: 0 -5px; }
-  a[data-on] > .map-label { translate: 0 -5px; }
+  /* Nobody goes there for this instrument: the land fades towards the water, and its number says 0. */
+  .map-area[data-none="true"] { fill: color-mix(in srgb, var(--color-warm) 55%, var(--color-water)); }
+  .map-area[data-chosen="true"] { fill: #fff; stroke: var(--color-body); stroke-width: 9; }
   a:hover > .map-area, a:focus-visible > .map-area { fill: #fff; }
   a:focus-visible > .map-area { stroke: var(--color-focus); }
   svg a:focus-visible { outline: none; box-shadow: none; }

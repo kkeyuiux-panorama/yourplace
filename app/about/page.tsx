@@ -12,7 +12,7 @@ export default async function About() {
   const [s, program] = await Promise.all([getSettings(), getProgram()]);
   const beliefs = [
     ["You choose the music", "Lessons start from a song you love or a style you're curious about. Theory and technique come in when they help you play it.", { label: "Try a mini-lesson", href: "/lessons" }],
-    ["Teachers play more than one instrument", "Start on ukulele and move to guitar, or mix piano with songwriting. Many students can keep the same teacher when their interests change.", { label: "Find a teacher", href: "/teachers" }],
+    ["Teachers play more than one instrument", "Start on ukulele and move to guitar, or mix piano with songwriting. Many students can keep the same teacher when their interests change.", { label: "See teachers who play several", href: "/teachers?instrument=multiple" }],
     ["Music is for sharing", `Playing with other people is part of learning. ${program.status === "active" ? "Our after-school program" : "Past after-school programs"} had elementary classes write and record songs together.`, { label: "See the school bands", href: "/after-school-programs" }],
   ] as const;
   return (

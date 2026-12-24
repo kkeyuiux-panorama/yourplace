@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { KelownaMap, MapKey, MapList, onMap, VictoriaMap } from "@/components/map";
-import { byName, Families, PriceTable, TrialSection } from "@/components/sections";
-import { TeacherCard } from "@/components/teacher";
+import { AreaFinder } from "@/components/area-finder";
+import { KelownaMap, onMap } from "@/components/map";
+import { Families, PriceTable, TrialSection } from "@/components/sections";
+import { forCard, PinTrio } from "@/components/teacher";
 import { Button, DraftNote, Fold, JsonLd } from "@/components/ui";
 import { getAreas, getCities, getInstruments, getTeachers } from "@/lib/content";
-import { compareTeachers, isLevel, people, teaches } from "@/lib/directory";
+import { compareTeachers, isLevel, MULTIPLE, multipleName, playsSeveral, teaches } from "@/lib/directory";
 import { page, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ city: string }> };
@@ -48,30 +49,25 @@ export default async function CityPage({ params }: Props) {
     );
 
   const taught = instruments.filter((i) => !isLevel(i.slug)).map((i) => ({ ...i, n: local.filter((t) => teaches(t).includes(i.slug)).length })).filter((i) => i.n);
+  const several = local.filter(playsSeveral).length;
   const online = local.filter((t) => t.formats.includes("online")).length;
   const formats = `Lessons happen at your home.${online ? ` ${online} of our ${local.length} teachers here also teach online.` : ""}`;
   const further = areas.filter((a) => !local.some((t) => t.areas.includes(a.slug)));
   return (
     <>
-      <Fold tone="warm" title={city.heading} lede={city.lede} actions={<><Button href="#trial">Book a free trial</Button><Button href="/teachers" look="quiet">Find a teacher</Button></>} art={<div className="overflow-hidden rounded-3xl bg-water"><VictoriaMap spots={spots} /></div>} />
-      <section className="section">
-        <div className="wrap">
-          <h2>Neighbourhoods We Visit</h2>
-          <div className="mt-4"><MapKey /></div>
-          <MapList spots={spots} className="mt-8 grid gap-x-10 lg:grid-cols-2" />
+      <Fold tone="warm" title={city.heading} lede={city.lede} actions={<><Button href="#trial">Book a free trial</Button><Button href="/teachers" look="quiet">Find a teacher</Button></>} art={<PinTrio teachers={local} />} />
+      <section id="street" className="pattern pattern-light relative isolate overflow-hidden bg-water section text-on-water">
+        <div className="wrap relative">
+          <h2>Who Comes to Your Street?</h2>
+          <p className="mt-3 mb-6 max-w-2xl text-lead">Choose your neighbourhood and what you'd like to learn.</p>
+          <AreaFinder teachers={local.map(forCard)} instruments={instruments.filter((i) => !isLevel(i.slug)).map((i) => ({ slug: i.slug, name: i.name }))} areas={spots} region={city.region} />
           {further.length > 0 && <p className="mt-8 max-w-2xl">Further out? We take requests from {further.map((a, i) => <span key={a.slug}><Link href={`/neighborhoods/${a.slug}`} className="link">{a.name}</Link>{i < further.length - 2 ? ", " : i === further.length - 2 ? " and " : ""}</span>)} too. Ask us and we'll see who can travel.</p>}
         </div>
       </section>
       <section className="bg-warm section">
         <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div><h2>What You Can Learn in {city.name}</h2><p className="mt-4 text-lead">{formats}</p></div>
-          <ul className="flex flex-wrap content-start gap-2">{taught.map((i) => <li key={i.slug}><Link href={`/teachers?city=${slug}&instrument=${i.slug}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-brand">{i.name}<span className="text-muted tabular-nums">{i.n}<span className="sr-only"> {i.n === 1 ? "teacher" : "teachers"}</span></span></Link></li>)}</ul>
-        </div>
-      </section>
-      <section className="section">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-4"><h2>Teachers in {city.name}</h2><Link href={`/teachers?city=${slug}`} className="link">See all {people(local.length)}</Link></div>
-          <ul className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">{local.slice(0, 3).map((t) => <li key={t.slug}><TeacherCard teacher={t} instruments={byName(instruments)} areas={byName(allAreas)} /></li>)}</ul>
+          <ul className="flex flex-wrap content-start gap-2">{taught.map((i) => <li key={i.slug}><Link href={`/teachers?city=${slug}&instrument=${i.slug}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-brand">{i.name}<span className="text-muted tabular-nums">{i.n}<span className="sr-only"> {i.n === 1 ? "teacher" : "teachers"}</span></span></Link></li>)}{several > 0 && <li><Link href={`/teachers?city=${slug}&instrument=${MULTIPLE}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-brand">{multipleName}<span className="text-muted tabular-nums">{several}<span className="sr-only"> teachers</span></span></Link></li>}</ul>
         </div>
       </section>
       <section className="bg-soft section"><div className="wrap grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20"><div><h2>One Price List for All of {city.region}</h2><p className="mt-4 text-lead">You pay for the length of the lesson and the time of day.</p><p className="mt-6"><Link href="/pricing" className="link">How pricing works</Link></p></div><PriceTable /></div></section>

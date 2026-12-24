@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/ui";
 import { getAreas, getCities, getInstruments, getSettings, getTeachers } from "@/lib/content";
+import { MULTIPLE, multipleName, playsSeveral } from "@/lib/match";
 import { accountsOn } from "@/lib/accounts";
 import { clerkLook, clerkWords } from "@/lib/clerk-look";
 import { siteUrl } from "@/lib/seo";
@@ -30,7 +31,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only z-50 rounded-full bg-inverse px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
       <Header phone={settings.phone} accounts={accountsOn}
         groups={[
-          { label: "Instruments", items: [...taught.map((i) => ({ label: i.name, href: `/teachers?instrument=${i.slug}` })), { label: "See every instrument", href: "/#instruments" }] },
+          { label: "Instruments", items: [...taught.map((i) => ({ label: i.name, href: `/teachers?instrument=${i.slug}` })), ...(teachers.some(playsSeveral) ? [{ label: multipleName, href: `/teachers?instrument=${MULTIPLE}` }] : []), { label: "See every instrument", href: "/#instruments" }] },
           { label: "Locations", items: cities.flatMap((c) => [{ label: `All of ${c.name}`, href: `/cities/${c.slug}`, ...(c.status === "draft" && { note: "Preview" }) }, ...areas.filter((a) => a.city === c.slug && teachers.some((t) => t.areas.includes(a.slug))).map((a) => ({ label: a.name, href: `/neighborhoods/${a.slug}` }))]) },
         ]}
         links={[{ label: "Pricing", href: "/pricing" }, { label: "About", href: "/about" }]}

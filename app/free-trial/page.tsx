@@ -1,4 +1,4 @@
-import { TrialSection } from "@/components/sections";
+import { TrialSection, trialWords } from "@/components/sections";
 import { Fold } from "@/components/ui";
 import { getAreas, getCities, getTeachers } from "@/lib/content";
 import { page } from "@/lib/seo";
@@ -16,7 +16,8 @@ export default async function FreeTrial({ searchParams }: { searchParams: Promis
   return (
     <>
       <Fold tone="brand" title="Your first lesson is free" lede="A teacher comes to your home, you try it out, and you decide." />
-      <TrialSection title="Tell us who's learning" city={city} instrument={one("instrument")} area={one("area")} teacher={teacher && { name: teacher.name }} />
+      <TrialSection city={city} instrument={one("instrument")} area={one("area")} teacher={teacher}
+        {...(teacher ? trialWords(teacher) : { title: "Tell us who's learning", text: "Share the instrument and your neighbourhood, and we'll find a teacher who fits. If it isn't the right match, you can try someone else." })} />
     </>
   );
 }

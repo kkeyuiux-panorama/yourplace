@@ -1,6 +1,6 @@
 import { titleCase } from "@/lib/title-case";
 import Link from "next/link";
-import { DraftNote, Fold } from "@/components/ui";
+import { Button, DraftNote, Fold } from "@/components/ui";
 import { getPolicies, getSettings } from "@/lib/content";
 import { page } from "@/lib/seo";
 
@@ -28,6 +28,7 @@ export default async function Policies() {
           <p className="border-t border-line pt-9">Something unclear? <Link href="/contact" className="link">Ask us</Link> or email <a href={`mailto:${s.email}`} className="link">{s.email}</a>.</p>
         </div>
       </div>
+      <section className="bg-brand section"><div className="wrap flex flex-wrap items-center justify-between gap-6"><h2 className="max-w-xl">Ready to Try a Lesson?</h2><Button href="/free-trial">Book a free trial</Button></div></section>
     </>
   );
 }

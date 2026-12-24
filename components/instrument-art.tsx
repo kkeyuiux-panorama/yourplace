@@ -50,6 +50,9 @@ const art: Record<string, React.ReactNode> = {
     </>
   ),
 };
+/* Two at once, from the same drawings. */
+art.multiple = <><g transform="translate(-16 44) scale(.68)">{art.piano}</g><g transform="translate(38 -6) scale(.8)">{art.guitar}</g></>;
+
 export const InstrumentArt = ({ slug, className }: { slug: string; className?: string }) => (
   <svg viewBox="0 0 120 120" className={`instrument overflow-visible ${className}`} fill="none" aria-hidden>{art[slug] ?? art.drums}</svg>
 );
